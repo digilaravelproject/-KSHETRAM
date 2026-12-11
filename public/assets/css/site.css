@@ -33,7 +33,7 @@ img,video,iframe{max-width:100%}
   .ast-container{padding-inline:0!important}
   .e-con{--padding-left:18px!important;--padding-right:18px!important;--content-width:100%!important}
   .e-con.e-flex{--flex-wrap:wrap!important}
-  .elementor-element{max-width:100%}
+  .elementor-element{min-width:0}
   h1.elementor-heading-title{font-size:clamp(42px,13.5vw,64px)!important;line-height:.98!important;letter-spacing:-1px!important}
   h2.elementor-heading-title{font-size:clamp(34px,10vw,48px)!important;line-height:1.02!important}
   h3.elementor-heading-title{line-height:1.12!important}
@@ -44,11 +44,38 @@ img,video,iframe{max-width:100%}
   .elementor-form input,.elementor-form select,.elementor-form textarea,.elementor-form button{width:100%;max-width:100%;font-size:16px}
   .elementor-form textarea{min-height:130px}
   .elementor-heading-title{overflow-wrap:anywhere}
-  .elementor-location-header .e-con-inner{padding-inline:18px!important}
-  .elementor-location-header .elementor-nav-menu--dropdown{width:100vw!important;max-width:100vw!important;left:50%!important;transform:translateX(-50%)!important}
+  .elementor-location-header .elementor-element-35555703{display:none!important}
+  .elementor-location-header .elementor-element-7a0ba4a{display:flex!important;position:relative!important;width:100%!important;z-index:9999!important;background:#fff!important}
+  .elementor-location-header .elementor-element-7a0ba4a>.e-con-inner{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;width:100%!important;max-width:none!important;padding:14px 18px!important;gap:12px!important}
+  .elementor-location-header .elementor-element-f631416{display:flex!important;flex:1 1 auto!important;width:auto!important;min-width:0!important}
+  .elementor-location-header .elementor-element-4d42e18{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;width:auto!important;gap:12px!important}
+  .elementor-location-header .elementor-element-524d8d9{flex:0 0 44px!important;width:44px!important}
+  .elementor-location-header .elementor-element-524d8d9 img{display:block!important;width:44px!important;height:44px!important;object-fit:contain!important}
+  .elementor-location-header .elementor-element-c437044{display:flex!important;flex-flow:column nowrap!important;justify-content:center!important;width:auto!important;gap:3px!important}
+  .elementor-location-header .elementor-element-c437044 .elementor-heading-title{white-space:nowrap!important;overflow-wrap:normal!important;margin:0!important}
+  .elementor-location-header .elementor-element-3de7875 .elementor-heading-title{font-size:16px!important;line-height:18px!important;letter-spacing:4.5px!important}
+  .elementor-location-header .elementor-element-dbfc10a .elementor-heading-title{font-size:9px!important;line-height:11px!important;letter-spacing:7px!important}
+  .elementor-location-header .elementor-element-330e6dc{display:flex!important;flex:0 0 48px!important;width:48px!important;align-items:flex-end!important;justify-content:center!important}
+  .elementor-location-header .elementor-element-2e83bba{position:static!important;width:48px!important}
+  .elementor-location-header .elementor-menu-toggle{display:flex!important;align-items:center!important;justify-content:center!important;width:48px!important;height:48px!important;margin:0!important;border-radius:4px!important}
+  .elementor-location-header .elementor-menu-toggle svg{width:26px!important;height:26px!important}
+  .elementor-location-header .elementor-nav-menu--main{display:none!important}
+  .elementor-location-header .elementor-nav-menu--dropdown{display:none!important;position:absolute!important;inset:100% 0 auto 0!important;width:100%!important;max-width:none!important;transform:none!important;margin:0!important;background:#fff!important;border-top:1px solid rgba(70,45,5,.12)!important;box-shadow:0 18px 35px rgba(46,29,3,.14)!important;z-index:10000!important}
+  .elementor-location-header .kshetram-menu-open .elementor-nav-menu--dropdown{display:block!important;max-height:calc(100dvh - 78px)!important;overflow-y:auto!important}
+  .elementor-location-header .elementor-nav-menu--dropdown ul{display:block!important;width:100%!important;margin:0!important;padding:8px 0!important}
+  .elementor-location-header .elementor-nav-menu--dropdown li{display:block!important;width:100%!important}
+  .elementor-location-header .elementor-nav-menu--dropdown a{display:block!important;width:100%!important;padding:14px 22px!important;font:500 15px/1.3 "Albert Sans",sans-serif!important;color:#1a1a1a!important;background:#fff!important;border-bottom:1px solid rgba(70,45,5,.08)!important}
+  .elementor-location-header .elementor-nav-menu--dropdown a.elementor-item-active{color:#8c5718!important;background:#faf7ef!important}
   .elementor-location-footer .e-con-inner{gap:24px!important;padding-inline:18px!important}
   .elementor-location-footer .e-con,.elementor-location-footer .elementor-element{width:100%!important;max-width:100%!important}
-  .elementor-606 .elementor-element.elementor-element-29c64995{min-height:76svh!important;background-position:68% center!important;padding-inline:18px!important}
+  .elementor-606 .elementor-element.elementor-element-29c64995{min-height:76svh!important;width:100%!important;background-position:68% center!important;padding:48px 18px 56px!important}
+  .elementor-606 .elementor-element.elementor-element-632f63e2{width:100%!important;min-height:0!important}
+  .elementor-606 .elementor-element.elementor-element-632f63e2>.e-con-inner{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .elementor-606 .elementor-element.elementor-element-4c5bea0d{width:100%!important;gap:22px!important}
+  .elementor-606 .elementor-element.elementor-element-18880c31 .elementor-heading-title,
+  .elementor-606 .elementor-element.elementor-element-63445ee8 .elementor-heading-title{font-size:clamp(46px,13vw,58px)!important;line-height:.98!important;letter-spacing:-1px!important}
+  .elementor-606 .elementor-element.elementor-element-6fe4636d{width:100%!important;max-width:100%!important}
+  .elementor-606 .elementor-element.elementor-element-4a145aa4{display:grid!important;grid-template-columns:1fr!important;width:100%!important;gap:12px!important}
   .elementor-606 .elementor-element.elementor-element-29c64995::before{background-image:linear-gradient(180deg,rgba(255,250,244,.94) 0%,rgba(255,250,244,.82) 58%,rgba(255,250,244,.28) 100%)!important}
   table{display:block;max-width:100%;overflow-x:auto}
   iframe{width:100%}
@@ -60,4 +87,9 @@ img,video,iframe{max-width:100%}
   h1.elementor-heading-title{font-size:clamp(38px,13vw,52px)!important}
   h2.elementor-heading-title{font-size:clamp(31px,10vw,42px)!important}
   .elementor-location-header .e-con-inner,.elementor-location-footer .e-con-inner{padding-inline:14px!important}
+  .elementor-location-header .elementor-element-7a0ba4a>.e-con-inner{padding:12px 14px!important}
+  .elementor-location-header .elementor-element-524d8d9{flex-basis:40px!important;width:40px!important}
+  .elementor-location-header .elementor-element-524d8d9 img{width:40px!important;height:40px!important}
+  .elementor-location-header .elementor-element-3de7875 .elementor-heading-title{font-size:14px!important;letter-spacing:3.7px!important}
+  .elementor-location-header .elementor-element-dbfc10a .elementor-heading-title{letter-spacing:5.8px!important}
 }

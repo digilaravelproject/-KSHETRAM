@@ -32,6 +32,7 @@ class SiteIntegrationTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('assets/css/site.css?v=4', false)
+            ->assertSee('assets/js/site.js?v=2', false)
             ->assertSee('Luxury-Waterfront-Tower-at-Sunset-1-1-1-1-1-1.png', false);
         $this->assertStringContainsString(
             'background-size:cover!important',
@@ -40,6 +41,10 @@ class SiteIntegrationTest extends TestCase
         $this->assertStringContainsString(
             '@media(max-width:420px)',
             file_get_contents(public_path('assets/css/site.css'))
+        );
+        $this->assertStringContainsString(
+            'kshetram-menu-open',
+            file_get_contents(public_path('assets/js/site.js'))
         );
     }
 

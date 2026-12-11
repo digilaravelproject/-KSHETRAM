@@ -38,6 +38,11 @@ class FrontendPageController extends Controller
             'assets/css/site.css?v=4',
             $html
         ) ?? $html;
+        $html = preg_replace(
+            '/assets\/js\/site\.js(?:\?v=\d+)?/',
+            'assets/js/site.js?v=2',
+            $html
+        ) ?? $html;
 
         $bannerStyle = "background-image:url('/assets/uploads/2026/11/Luxury-Waterfront-Tower-at-Sunset-1-1-1-1-1-1.png')!important;background-position:center right!important;background-repeat:no-repeat!important;background-size:cover!important";
 

@@ -47,6 +47,6 @@ var ElementorProFrontendConfig = <?= json_encode($pro, $flags) ?>;
 </script>
 <script id="elementor-pro-frontend-js" src="<?= $js('elementor-pro/assets/js/frontend.min.js?ver=4.2.3') ?>"></script>
 <script id="pro-elements-handlers-js" src="<?= $js('elementor-pro/assets/js/elements-handlers.min.js?ver=4.2.3') ?>"></script>
-<script id="kshetram-site-js" src="<?= e(url('assets/js/site.js?v=1')) ?>"></script>
+<script id="kshetram-site-js" src="<?= e(url('assets/js/site.js?v=2')) ?>"></script>
 </body>
 </html>

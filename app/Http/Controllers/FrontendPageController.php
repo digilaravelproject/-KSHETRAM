@@ -35,7 +35,7 @@ class FrontendPageController extends Controller
 
         $html = preg_replace(
             '/assets\/css\/site\.css(?:\?v=\d+)?/',
-            'assets/css/site.css?v=3',
+            'assets/css/site.css?v=4',
             $html
         ) ?? $html;
 

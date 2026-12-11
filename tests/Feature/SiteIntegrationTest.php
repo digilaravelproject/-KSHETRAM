@@ -31,10 +31,14 @@ class SiteIntegrationTest extends TestCase
         $this->assertFileExists(public_path('assets/css/site.css'));
         $this->get('/')
             ->assertOk()
-            ->assertSee('assets/css/site.css?v=3', false)
+            ->assertSee('assets/css/site.css?v=4', false)
             ->assertSee('Luxury-Waterfront-Tower-at-Sunset-1-1-1-1-1-1.png', false);
         $this->assertStringContainsString(
             'background-size:cover!important',
+            file_get_contents(public_path('assets/css/site.css'))
+        );
+        $this->assertStringContainsString(
+            '@media(max-width:420px)',
             file_get_contents(public_path('assets/css/site.css'))
         );
     }
@@ -57,7 +61,7 @@ class SiteIntegrationTest extends TestCase
         ])->assertRedirect('/admin/dashboard');
 
         $this->assertAuthenticatedAs($admin, 'admin');
-        $this->get('/admin/dashboard')->assertOk()->assertSee('Good to see you')->assertSee('Static Pages')->assertSee('Recent call requests')->assertSee('Website pages');
+        $this->get('/admin/dashboard')->assertOk()->assertSee('Good to see you')->assertSee('Static Pages')->assertSee('Recent call requests')->assertSee('Website pages')->assertSee('sidebar-open');
         $this->get('/admin/pages/home/document')
             ->assertOk()
             ->assertSee('Luxury-Waterfront-Tower-at-Sunset-1-1-1-1-1-1.png', false);

@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="en-US">
 <head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?= e(frontend_page_title($page['title'])) ?></title>
 <link rel="icon" type="image/png" href="<?= asset('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-1-150x150.png') ?>">
 <?php if (config('app.env') !== 'production'): ?>
@@ -13,7 +13,7 @@
 <?php foreach ($page['styles'] as [$kind, $href, $id]): ?>
 <link rel="stylesheet" id="<?= e($id) ?>" href="<?= $kind === 'local' ? e(url($href)) : e($href) ?>" media="all">
 <?php endforeach; ?>
-<link rel="stylesheet" id="kshetram-site-css" href="<?= e(url('assets/css/site.css?v=3')) ?>" media="all">
+<link rel="stylesheet" id="kshetram-site-css" href="<?= e(url('assets/css/site.css?v=4')) ?>" media="all">
 <script id="jquery-core-js" src="<?= e(url('assets/vendor/wp-includes/js/jquery/jquery.min.js?ver=3.7.1')) ?>"></script>
 <script id="jquery-migrate-js" src="<?= e(url('assets/vendor/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1')) ?>"></script>
 </head>

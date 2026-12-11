@@ -1,0 +1,34 @@
+/* Laravel integration and cross-page responsive safeguards. */
+html,body{max-width:100%;overflow-x:hidden}
+img,video,iframe{max-width:100%}
+.elementor-form{display:block}
+.elementor-form-fields-wrapper{width:100%}
+
+/* The exported Elementor header carried a 1350px boxed-content limit. */
+.elementor-location-header,
+.elementor-location-header .elementor-309,
+.elementor-309 .elementor-element.elementor-element-35555703,
+.elementor-309 .elementor-element.elementor-element-35555703>.e-con-inner{
+  width:100%!important;
+  max-width:none!important;
+}
+.elementor-309 .elementor-element.elementor-element-35555703{--content-width:100%!important}
+.elementor-309 .elementor-element.elementor-element-35555703>.e-con-inner{padding-inline:clamp(20px,3vw,58px)}
+
+/* Keep the homepage hero image stable in saved CMS documents and editor previews. */
+.elementor-606 .elementor-element.elementor-element-29c64995:not(.elementor-motion-effects-element-type-background){
+  background-image:url("/assets/uploads/2026/11/Luxury-Waterfront-Tower-at-Sunset-1-1-1-1-1-1.png")!important;
+  background-position:center right!important;
+  background-repeat:no-repeat!important;
+  background-size:cover!important;
+}
+
+@media(max-width:767px){
+  .site-content,.ast-container,.elementor,.e-con,.e-con-inner{max-width:100%}
+  .e-con{--padding-left:18px!important;--padding-right:18px!important}
+  .elementor-form .elementor-field-group{width:100%!important;max-width:100%!important}
+  .elementor-form input,.elementor-form select,.elementor-form textarea,.elementor-form button{max-width:100%;font-size:16px}
+  .elementor-heading-title{overflow-wrap:anywhere}
+  .elementor-location-footer .e-con-inner{gap:24px!important}
+  table{display:block;max-width:100%;overflow-x:auto}
+}

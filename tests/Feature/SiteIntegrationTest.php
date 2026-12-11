@@ -1,0 +1,120 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Admin;
+use App\Models\CallRequest;
+use App\Models\Page;
+use Database\Seeders\PageSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
+use Tests\TestCase;
+
+class SiteIntegrationTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_all_linked_frontend_pages_render(): void
+    {
+        $this->seed(PageSeeder::class);
+        foreach ([
+            '/about.php',
+            '/channel-partners.php',
+            '/services.php',
+            '/how-we-work.php',
+            '/packages.php',
+            '/contact.php',
+        ] as $uri) {
+            $this->get($uri)->assertOk();
+        }
+
+        $this->assertFileExists(public_path('assets/css/site.css'));
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('assets/css/site.css?v=3', false)
+            ->assertSee('Luxury-Waterfront-Tower-at-Sunset-1-1-1-1-1-1.png', false);
+        $this->assertStringContainsString(
+            'background-size:cover!important',
+            file_get_contents(public_path('assets/css/site.css'))
+        );
+    }
+
+    public function test_admin_can_log_in_view_dashboard_and_update_profile(): void
+    {
+        $this->seed(PageSeeder::class);
+        $admin = Admin::create([
+            'name' => 'Kshetram Administrator',
+            'email' => 'admin@kshetram.com',
+            'password' => Hash::make('admin@123'),
+        ]);
+
+        $this->get('/admin')->assertOk()->assertSee('Go to website');
+        $this->get('/admin/dashboard')->assertRedirect('/admin');
+
+        $this->post('/admin', [
+            'email' => 'admin@kshetram.com',
+            'password' => 'admin@123',
+        ])->assertRedirect('/admin/dashboard');
+
+        $this->assertAuthenticatedAs($admin, 'admin');
+        $this->get('/admin/dashboard')->assertOk()->assertSee('Good to see you')->assertSee('Static Pages')->assertSee('Recent call requests')->assertSee('Website pages');
+        $this->get('/admin/pages/home/document')
+            ->assertOk()
+            ->assertSee('Luxury-Waterfront-Tower-at-Sunset-1-1-1-1-1-1.png', false);
+        $this->get('/admin/pages/about')->assertOk()->assertSee('Edit page')->assertSee('scrolling="no"', false);
+        $this->get('/admin/pages/about/edit')
+            ->assertOk()
+            ->assertSee('cropper.min.js')
+            ->assertSee('sweetalert2')
+            ->assertSee('cms-division-actions')
+            ->assertSee('Delete this division?')
+            ->assertSee('data-kind="move"', false)
+            ->assertSee('data-kind="image"', false)
+            ->assertSee('sandbox="allow-same-origin"', false)
+            ->assertSee('scrolling="no"', false);
+        $this->get('/admin/call-requests')->assertOk()->assertSee('All requests');
+
+        $this->put('/admin/profile', [
+            'name' => 'Kshetram Admin',
+            'email' => 'admin@kshetram.com',
+            'phone' => '+91 98765 43210',
+            'password' => '',
+            'password_confirmation' => '',
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('admins', [
+            'id' => $admin->id,
+            'name' => 'Kshetram Admin',
+            'phone' => '+91 98765 43210',
+        ]);
+    }
+
+    public function test_call_requests_are_stored_and_pages_can_be_published(): void
+    {
+        $this->seed(PageSeeder::class);
+
+        $this->post('/call-requests', [
+            'referer_title' => 'Our Services',
+            'form_fields' => [
+                'name' => 'Test Visitor',
+                'mobile' => '+91 99999 99999',
+                'email' => 'visitor@example.com',
+                'interest' => 'Property',
+                'time' => 'Morning',
+                'message' => 'Please call me.',
+            ],
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('call_requests', ['name' => 'Test Visitor', 'source' => 'Our Services']);
+
+        $admin = Admin::create(['name' => 'Admin', 'email' => 'cms@example.com', 'password' => 'admin@123']);
+        $page = Page::where('slug', 'about')->firstOrFail();
+        $html = '<!doctype html><html><head><title>Edited</title></head><body><h1>Updated from CMS</h1></body></html>';
+
+        $this->actingAs($admin, 'admin')
+            ->putJson(route('admin.pages.update', $page), ['content_html' => $html])
+            ->assertOk();
+
+        $this->get('/about.php')->assertOk()->assertSee('Updated from CMS');
+    }
+}

@@ -1,0 +1,5 @@
+<?php
+// copy to config.local.php
+// define('FORM_TO_EMAIL', 'office@example.com');
+// define('NOINDEX', false);          // allow search engines once you go live
+// define('BASE_PATH', '/kshetram-realty'); // only if auto-detection is wrong

@@ -1,0 +1,8 @@
+# Optional Apache settings (XAMPP / most shared hosts). Safe to delete if your host disallows overrides.
+DirectoryIndex index.php
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType text/css  "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+</IfModule>

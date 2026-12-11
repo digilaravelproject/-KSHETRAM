@@ -117,4 +117,30 @@ class SiteIntegrationTest extends TestCase
 
         $this->get('/about.php')->assertOk()->assertSee('Updated from CMS');
     }
+
+    public function test_saved_local_asset_urls_are_rewritten_for_the_hosted_domain(): void
+    {
+        $this->seed(PageSeeder::class);
+        $page = Page::where('slug', 'about')->firstOrFail();
+        $page->update([
+            'content_html' => '<!doctype html><html><head><link rel="stylesheet" href="http://127.0.0.1:8000/assets/site.css"><script src="http:\/\/localhost:8000\/assets\/site.js"></script></head><body>Hosted</body></html>',
+        ]);
+
+        $response = $this
+            ->withServerVariables([
+                'HTTP_HOST' => 'good-lawngreen-partridge-99.hostingersite.com',
+                'SERVER_NAME' => 'good-lawngreen-partridge-99.hostingersite.com',
+                'SERVER_PORT' => 443,
+                'HTTPS' => 'on',
+                'REQUEST_SCHEME' => 'https',
+            ])
+            ->get('https://good-lawngreen-partridge-99.hostingersite.com/about.php');
+
+        $response
+            ->assertOk()
+            ->assertDontSee('127.0.0.1', false)
+            ->assertDontSee('localhost', false)
+            ->assertSee('https://good-lawngreen-partridge-99.hostingersite.com/assets/site.css', false)
+            ->assertSee('https:\/\/good-lawngreen-partridge-99.hostingersite.com\/assets\/site.js', false);
+    }
 }

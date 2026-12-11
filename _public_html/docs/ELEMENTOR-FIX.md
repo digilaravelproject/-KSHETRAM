@@ -1,5 +1,0 @@
-# Elementor / JavaScript root cause and fix
-**Cause:** `elementorFrontendConfig.urls.assets/ajaxurl/uploadUrl` and `ElementorProFrontendConfig.urls/ajaxurl` in the export pointed to `http://localhost/kshetram/...`. Elementor lazy-loads handler chunks from `urls.assets + "js/chunks/<name>.min.js"` and Pro bundles from its own `urls.assets`; all of those requests failed, so handlers (nav menu, animations, text editor, background video/slideshow...) did not initialise. All other assets were absolute to the old Hostinger domain.
-
-**Fix:** `includes/scripts.php` rebuilds both config objects from the real origin + base path (`includes/elementor-config.json` is the template). Script order is identical to the original. Required chunks, `lib/*` and CSS are bundled in `assets/vendor`. Nothing was hidden or disabled; `.elementor-invisible` is removed by Elementor itself.
-Expected leftovers: `.elementor-invisible` inside `display:none` responsive variants and inside Elementor's `visibility:hidden` sticky spacer clone.

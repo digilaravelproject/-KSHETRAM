@@ -31,6 +31,8 @@ class FrontendPageController extends Controller
 
     public function refreshAssetVersions(string $html): string
     {
+        $html = $this->rewriteLocalOrigins($html);
+
         $html = preg_replace(
             '/assets\/css\/site\.css(?:\?v=\d+)?/',
             'assets/css/site.css?v=3',
@@ -48,6 +50,30 @@ class FrontendPageController extends Controller
             },
             $html,
             1
+        ) ?? $html;
+    }
+
+    private function rewriteLocalOrigins(string $html): string
+    {
+        $host = (string) request()->server('HTTP_HOST', request()->getHttpHost());
+        $host = preg_replace('/[^a-z0-9.\-:\[\]]/i', '', $host) ?: request()->getHttpHost();
+        $forwardedProto = strtolower((string) request()->header('X-Forwarded-Proto'));
+        $httpsEnabled = request()->isSecure()
+            || strtolower((string) request()->server('HTTPS')) === 'on'
+            || str_contains($forwardedProto, 'https');
+        $root = ($httpsEnabled ? 'https' : 'http').'://'.$host.rtrim(request()->getBaseUrl(), '/');
+        $html = preg_replace(
+            '~https?://(?:127\.0\.0\.1|localhost)(?::\d+)?~i',
+            $root,
+            $html
+        ) ?? $html;
+
+        $escapedRoot = str_replace('/', '\\/', $root);
+
+        return preg_replace(
+            '~https?:\\\\/\\\\/(?:127\.0\.0\.1|localhost)(?::\d+)?~i',
+            $escapedRoot,
+            $html
         ) ?? $html;
     }
 }

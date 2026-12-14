@@ -31,7 +31,7 @@ class SiteIntegrationTest extends TestCase
         $this->assertFileExists(public_path('assets/css/site.css'));
         $this->get('/')
             ->assertOk()
-            ->assertSee('assets/css/site.css?v=5', false)
+            ->assertSee('assets/css/site.css?v=7', false)
             ->assertSee('assets/js/site.js?v=2', false)
             ->assertSee('Luxury-Waterfront-Tower-at-Sunset-1-1-1-1-1-1.png', false);
         $this->assertStringContainsString(
@@ -40,6 +40,10 @@ class SiteIntegrationTest extends TestCase
         );
         $this->assertStringContainsString(
             '@media(max-width:420px)',
+            file_get_contents(public_path('assets/css/site.css'))
+        );
+        $this->assertStringContainsString(
+            'box-sizing:border-box!important',
             file_get_contents(public_path('assets/css/site.css'))
         );
         $this->assertStringContainsString(
@@ -66,21 +70,35 @@ class SiteIntegrationTest extends TestCase
         ])->assertRedirect('/admin/dashboard');
 
         $this->assertAuthenticatedAs($admin, 'admin');
-        $this->get('/admin/dashboard')->assertOk()->assertSee('Good to see you')->assertSee('Static Pages')->assertSee('Recent call requests')->assertSee('Website pages')->assertSee('sidebar-open');
+        $this->get('/admin/dashboard')->assertOk()->assertSee('Good to see you')->assertSee('Appearance')->assertSee('Recent call requests')->assertSee('Website pages')->assertSee('sidebar-open')->assertSee('desktopSidebarToggle');
         $this->get('/admin/pages/home/document')
             ->assertOk()
             ->assertSee('Luxury-Waterfront-Tower-at-Sunset-1-1-1-1-1-1.png', false);
-        $this->get('/admin/pages/about')->assertOk()->assertSee('Edit page')->assertSee('scrolling="no"', false);
-        $this->get('/admin/pages/about/edit')
+        $this->get('/admin/appearance/themes')->assertOk()->assertSee('Kshetram Realty')->assertSee('Customize')->assertSee('Quick page access');
+        $this->get('/admin/pages/about')->assertRedirect(route('admin.themes.customize', 'about'));
+        $this->get('/admin/appearance/themes/default/customize/about')
             ->assertOk()
             ->assertSee('cropper.min.js')
             ->assertSee('sweetalert2')
-            ->assertSee('cms-division-actions')
-            ->assertSee('Delete this division?')
-            ->assertSee('data-kind="move"', false)
-            ->assertSee('data-kind="image"', false)
+            ->assertSee('Theme customizer')
+            ->assertSee('Live preview')
+            ->assertSee('Publish changes')
+            ->assertSee('Change photo')
+            ->assertSee('Text content')
+            ->assertSee('Hero banner')
+            ->assertSee('Photo gallery')
+            ->assertSee('data-device="tablet"', false)
+            ->assertSee('data-device="mobile"', false)
+            ->assertSee('refreshPreview')
+            ->assertSee('desktop:1920', false)
+            ->assertSee('syncSectionFromPreview', false)
+            ->assertSee('target.el.src=image', false)
+            ->assertSee('scroll-active', false)
+            ->assertSee('Add photo')
+            ->assertSee('remove-photo', false)
+            ->assertSee('togglePreviewMenu', false)
             ->assertSee('sandbox="allow-same-origin"', false)
-            ->assertSee('scrolling="no"', false);
+            ->assertDontSee('contenteditable', false);
         $this->get('/admin/call-requests')->assertOk()->assertSee('All requests');
 
         $this->put('/admin/profile', [

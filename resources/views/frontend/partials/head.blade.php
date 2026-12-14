@@ -13,7 +13,7 @@
 <?php foreach ($page['styles'] as [$kind, $href, $id]): ?>
 <link rel="stylesheet" id="<?= e($id) ?>" href="<?= $kind === 'local' ? e(url($href)) : e($href) ?>" media="all">
 <?php endforeach; ?>
-<link rel="stylesheet" id="kshetram-site-css" href="<?= e(url('assets/css/site.css?v=5')) ?>" media="all">
+<link rel="stylesheet" id="kshetram-site-css" href="<?= e(url('assets/css/site.css?v=7')) ?>" media="all">
 <script id="jquery-core-js" src="<?= e(url('assets/vendor/wp-includes/js/jquery/jquery.min.js?ver=3.7.1')) ?>"></script>
 <script id="jquery-migrate-js" src="<?= e(url('assets/vendor/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1')) ?>"></script>
 </head>

@@ -16,7 +16,10 @@ img,video,iframe{max-width:100%}
   max-width:none!important;
 }
 .elementor-309 .elementor-element.elementor-element-35555703{--content-width:100%!important}
-.elementor-309 .elementor-element.elementor-element-35555703>.e-con-inner{padding-inline:clamp(20px,3vw,58px)}
+.elementor-309 .elementor-element.elementor-element-35555703>.e-con-inner{
+  box-sizing:border-box!important;
+  padding-inline:clamp(20px,3vw,58px)
+}
 
 /* Keep the homepage hero image stable in saved CMS documents and editor previews. */
 .elementor-606 .elementor-element.elementor-element-29c64995:not(.elementor-motion-effects-element-type-background){
@@ -108,3 +111,6 @@ img,video,iframe{max-width:100%}
   .elementor-location-header .elementor-element-3de7875 .elementor-heading-title{font-size:14px!important;letter-spacing:3.7px!important}
   .elementor-location-header .elementor-element-dbfc10a .elementor-heading-title{letter-spacing:5.8px!important}
 }
+
+.theme-custom-section{width:100%;box-sizing:border-box}.theme-custom-section img{max-width:100%}
+@media(max-width:767px){.theme-custom-section{padding:48px 18px!important}.theme-custom-section [style*="grid-template-columns"]{grid-template-columns:1fr!important}.theme-custom-section [style*="min-height"]{min-height:360px!important}.theme-custom-section h2{font-size:clamp(38px,12vw,52px)!important}.theme-custom-section a{max-width:100%;text-align:center}}

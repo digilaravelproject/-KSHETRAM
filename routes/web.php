@@ -43,6 +43,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('dashboard', DashboardController::class)->name('dashboard');
         Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::put('profile', [ProfileController::class, 'update'])->name('profile.update');
+        Route::get('appearance/themes', [AdminPageController::class, 'themes'])->name('themes.index');
+        Route::get('appearance/themes/default/customize/{page}', [AdminPageController::class, 'edit'])->name('themes.customize');
         Route::get('pages/{page}', [AdminPageController::class, 'show'])->name('pages.show');
         Route::get('pages/{page}/edit', [AdminPageController::class, 'edit'])->name('pages.edit');
         Route::get('pages/{page}/document', [AdminPageController::class, 'document'])->name('pages.document');

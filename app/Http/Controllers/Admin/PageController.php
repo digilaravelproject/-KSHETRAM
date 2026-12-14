@@ -7,6 +7,7 @@ use App\Http\Controllers\FrontendPageController;
 use App\Models\Page;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
@@ -15,14 +16,24 @@ use Illuminate\View\View;
 
 class PageController extends Controller
 {
-    public function show(Page $page): View
+    public function themes(): View
     {
-        return view('admin.pages.show', compact('page'));
+        return view('admin.themes.index', [
+            'pages' => Page::orderByRaw("kind = 'static'")->orderBy('id')->get(),
+            'homepage' => Page::where('slug', 'home')->firstOrFail(),
+        ]);
+    }
+
+    public function show(Page $page): RedirectResponse
+    {
+        return redirect()->route('admin.themes.customize', $page);
     }
 
     public function edit(Page $page): View
     {
-        return view('admin.pages.edit', compact('page'));
+        $pages = Page::orderByRaw("kind = 'static'")->orderBy('id')->get();
+
+        return view('admin.pages.edit', compact('page', 'pages'));
     }
 
     public function document(Page $page): Response

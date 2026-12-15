@@ -19,7 +19,7 @@ class PageController extends Controller
     public function themes(): View
     {
         return view('admin.themes.index', [
-            'pages' => Page::orderByRaw("kind = 'static'")->orderBy('id')->get(),
+            'pages' => Page::whereNotIn('kind', ['builder', 'project'])->orderByRaw("kind = 'static'")->orderBy('id')->get(),
             'homepage' => Page::where('slug', 'home')->firstOrFail(),
         ]);
     }
@@ -31,7 +31,7 @@ class PageController extends Controller
 
     public function edit(Page $page): View
     {
-        $pages = Page::orderByRaw("kind = 'static'")->orderBy('id')->get();
+        $pages = Page::whereNotIn('kind', ['builder', 'project'])->orderByRaw("kind = 'static'")->orderBy('id')->get();
 
         return view('admin.pages.edit', compact('page', 'pages'));
     }

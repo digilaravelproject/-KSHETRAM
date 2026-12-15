@@ -60,6 +60,39 @@ $kr_partners = [
   ]],
 ];
 
+/* Always render the current admin-managed catalog on the homepage. */
+$kr_live_partners = \App\Models\Builder::query()
+    ->where('active', true)
+    ->with(['projects' => fn ($query) => $query->where('active', true)->orderBy('sort_order')])
+    ->orderBy('name')
+    ->get()
+    ->map(fn ($partner) => [
+        'enabled' => 1,
+        'published' => 1,
+        'sort' => $partner->id,
+        'slug' => $partner->slug,
+        'name' => $partner->name,
+        'logo' => $partner->logo_path,
+        'tagline' => $partner->intro ?: 'Explore this partner’s current portfolio.',
+        'projects' => $partner->projects->map(fn ($project) => [
+            'enabled' => 1,
+            'published' => 1,
+            'sort' => $project->sort_order,
+            'slug' => $project->slug,
+            'name' => $project->name,
+            'location' => $project->location,
+            'config' => $project->configuration,
+            'price' => $project->starting_price,
+            'rera' => $project->rera_number,
+            'status' => $project->status,
+            'writeup' => $project->summary,
+            'details' => $project->overview,
+            'amenities' => $project->highlights ?? [],
+            'photos' => array_values(array_filter(array_merge([$project->hero_image], $project->gallery_images ?? []))),
+        ])->all(),
+    ])->all();
+if ($kr_live_partners) $kr_partners = $kr_live_partners;
+
 /* S — Our Services (CMS records) */
 $kr_services = [
     ['enabled'=>1,'published'=>1,'sort'=>1,'title'=>'Property showcasing','text'=>'Curated project presentations with galleries, brochures, configurations and RERA details.','slug'=>'property-showcasing'],
@@ -222,7 +255,7 @@ function kr_render_partner_cards(array $P, $per) {
 TPL;
     }
     foreach ($P as $i => $p) {
-        $img = '<img decoding="async" width="1024" height="341" src="' . kr_e(url($p['logo'])) . '" class="attachment-large size-large" alt="' . kr_e($p['name']) . '" loading="lazy">';
+        $img = '<a href="' . kr_e(url('builders/' . $p['slug'])) . '" aria-label="View ' . kr_e($p['name']) . ' profile"><img decoding="async" width="1024" height="341" src="' . kr_e(url($p['logo'])) . '" class="attachment-large size-large" alt="' . kr_e($p['name']) . '" loading="lazy"></a>';
         $h = str_replace(['__IMG__', '__DELAY__'], [$img, ($i % $per) * 80], $tpl);
         $cls = 'kr-pcard' . ($i >= $per ? ' kr-hide' : '');
         $h = preg_replace('/class="/', 'data-slug="' . kr_e($p['slug']) . '" class="' . $cls . ' ', $h, 1);
@@ -1078,7 +1111,7 @@ body.kr-lock{overflow:hidden}
   <div class="kr-panel" id="kr-panel-<?= kr_e($p['slug']) ?>" data-partner="<?= kr_e($p['slug']) ?>">
     <div class="kr-ph-head">
       <div><span class="kr-loc">Featured projects</span><h3 style="margin-top:8px"><?= kr_e($p['name']) ?></h3><p class="kr-sub"><?= kr_e($p['tagline']) ?></p></div>
-      <a class="kr-plink" href="<?= url('partner.php?slug=' . $p['slug']) ?>">Partner profile &amp; all projects →</a>
+      <a class="kr-plink" href="<?= url('builders/' . $p['slug']) ?>">Partner profile &amp; all projects →</a>
     </div>
     <?php if (!$p['projects']): ?><p class="kr-empty">Featured projects will appear here soon.</p><?php else: ?>
     <div class="kr-grid">
@@ -1144,20 +1177,7 @@ body.kr-lock{overflow:hidden}
   if(bt)root.style.setProperty('--kr-text',cs(bt,'color'));
   if(sec&&cs(sec,'backgroundColor')!=='rgba(0, 0, 0, 0)')root.style.setProperty('--kr-bg',cs(sec,'backgroundColor'));
 
-  /* partner logo → featured projects */
-  var grid=$('#partners .elementor-element-5d276a1'),wrap=$('#kr-panels');
-  if(grid&&wrap){
-    (grid.nextElementSibling&&grid.nextElementSibling.classList.contains('kr-more-wrap')?grid.nextElementSibling:grid).insertAdjacentElement('afterend',wrap);wrap.hidden=false;
-    var cards=[].slice.call(grid.children),panels=$$('.kr-panel',wrap);
-    cards.forEach(function(c,i){var p=panels[i];if(!p)return;
-      c.setAttribute('role','button');c.setAttribute('tabindex','0');c.setAttribute('aria-controls',p.id);c.setAttribute('aria-expanded','false');
-      var go=function(e){if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();
-        var was=p.classList.contains('open');
-        cards.forEach(function(x){x.classList.remove('kr-on');x.setAttribute('aria-expanded','false')});panels.forEach(function(x){x.classList.remove('open')});
-        if(was){$('#kr-hint').style.display='';return}
-        c.classList.add('kr-on');c.setAttribute('aria-expanded','true');p.classList.add('open');$('#kr-hint').style.display='none';
-        setTimeout(function(){window.scrollTo({top:p.getBoundingClientRect().top+window.pageYOffset-120,behavior:'smooth'})},40)};
-      c.addEventListener('click',go);c.addEventListener('keydown',go)})}
+  /* Partner logos are normal links to dedicated builder profile pages. */
 
   /* thumbs inside cards */
   $$('.kr-card').forEach(function(card){$$('.kr-thumbs button',card).forEach(function(b){b.addEventListener('click',function(){

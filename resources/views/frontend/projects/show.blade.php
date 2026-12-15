@@ -1,0 +1,22 @@
+<?php
+$page = [
+    'key' => 'partners', 'title' => $project->name.' – Project Details', 'post_id' => 9201,
+    'body_class' => 'project-detail-page wp-theme-astra ast-desktop',
+    'styles' => require resource_path('views/frontend/styles/channel-partners.php'),
+];
+$gallery = array_values(array_unique(array_filter(array_merge([$project->hero_image], $project->gallery_images ?: []))));
+?>
+@include('frontend.partials.head')
+<link rel="stylesheet" href="{{ asset('assets/css/builder-projects.css?v=1') }}">
+@include('frontend.partials.header')
+<main class="pd-main">
+ <div class="pd-crumbs" data-cms-section="Breadcrumb"><span>Home</span><b>/</b><a href="{{ route('builders.show', $project->builder) }}">{{ $project->builder->name }}</a><b>/</b><strong>{{ $project->name }}</strong><a class="pd-back" href="{{ route('builders.show', $project->builder) }}">← Back to builder profile</a></div>
+ <section class="pd-hero" data-cms-section="Project introduction"><div class="pd-hero-copy"><div class="pd-badges"><span>{{ $project->status }}</span><span>MahaRERA: {{ $project->rera_number }}</span></div><h1>{{ $project->name }}</h1><p class="pd-location">⌖ {{ $project->location }}</p><hr><small>Indicative starting price</small><h2>{{ $project->starting_price }}</h2><p>{{ $project->summary }}</p><div class="pd-actions"><a href="#project-enquiry">Schedule private viewing</a><a class="outline" href="#project-overview">View project details</a></div></div><figure><img src="{{ asset($project->hero_image) }}" alt="{{ $project->name }}"><a href="#project-gallery">↗ Expand view</a></figure></section>
+ <section class="pd-specs" data-cms-section="Project specifications">@foreach(['Configuration'=>$project->configuration,'Carpet area'=>$project->carpet_area,'Possession'=>$project->possession,'Elevation'=>$project->elevation,'Total units'=>$project->total_units,'MahaRERA reg.'=>$project->rera_number] as $label=>$value)<div><span>{{ $label }}</span><strong>{{ $value }}</strong></div>@endforeach</section>
+ <div class="pd-content-wrap"><div class="pd-content">
+  <section id="project-overview" data-cms-section="Project overview"><p class="bp-kicker">Architectural narrative</p><h2>Project Overview</h2><p>{{ $project->overview ?: $project->summary }}</p><div class="pd-highlights"><h3>Key highlights</h3><ul>@foreach($project->highlights ?: ['Deep landscaped decks and considered outdoor living','Efficient planning with excellent natural light','Premium resident amenities and arrival experience','Clear MahaRERA documentation and advisory support'] as $highlight)<li>{{ $highlight }}</li>@endforeach</ul></div></section>
+  <section id="project-gallery" data-cms-section="Curated gallery"><p class="bp-kicker">Visual tour</p><h2>Curated Gallery</h2><div class="pd-gallery">@foreach($gallery as $index=>$image)<figure class="{{ $index===0?'wide':'' }}"><img src="{{ asset($image) }}" alt="{{ $project->name }} gallery image {{ $index+1 }}"><figcaption>{{ $index===0?'Signature architecture & landscaped living':'Refined details and generous spaces' }}</figcaption></figure>@endforeach</div></section>
+ </div><aside class="pd-enquiry" id="project-enquiry" data-cms-section="Project enquiry form"><header><span>Direct advisory</span><h2>Enquire About {{ $project->name }}</h2></header>@if(session('project_enquiry_sent'))<div class="pd-success">Thank you. Your enquiry has been received and our advisor will contact you shortly.</div>@endif<form method="POST" action="{{ route('projects.enquiries.store', $project) }}">@csrf<label>Full name *<input name="name" value="{{ old('name') }}" required placeholder="Your Name"></label><label>Mobile number (+91) *<input name="mobile" value="{{ old('mobile') }}" required placeholder="+91 98200 00000"></label><label>Email address<input type="email" name="email" value="{{ old('email') }}" placeholder="name@example.com"></label><label>Preferred configuration<input name="preferred_configuration" value="{{ old('preferred_configuration', $project->configuration) }}"></label><label>Message<textarea name="message" rows="3" placeholder="Tell us how we can help">{{ old('message') }}</textarea></label>@if($errors->any())<div class="pd-errors">{{ $errors->first() }}</div>@endif<button type="submit">Request project details →</button><small>Your details are used only to respond to this project enquiry.</small></form></aside></div>
+</main>
+@include('frontend.partials.footer')
+@include('frontend.partials.scripts')

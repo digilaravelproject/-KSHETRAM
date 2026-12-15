@@ -15,6 +15,8 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(AdminSeeder::class);
         $this->call(PageSeeder::class);
+        $this->call(PropertyCatalogSeeder::class);
+        $this->call(ProjectEnquirySeeder::class);
         $this->call(CallRequestSeeder::class);
     }
 }

@@ -110,6 +110,29 @@ foreach ($cp_all as $cp_row) {
     if (($cp_row['status'] ?? 'disabled') === 'enabled' && !empty($cp_row['name'])) { $cp_partners[] = $cp_row; }
 }
 usort($cp_partners, function ($a, $b) { return ($a['priority'] ?? 999) - ($b['priority'] ?? 999); });
+$cp_counts = \App\Models\Builder::query()
+    ->withCount(['projects' => fn ($query) => $query->where('active', true)])
+    ->pluck('projects_count', 'slug');
+
+/* Live catalog data replaces the legacy design samples above. */
+$cp_live_partners = \App\Models\Builder::query()
+    ->where('active', true)
+    ->withCount(['projects' => fn ($query) => $query->where('active', true)])
+    ->orderBy('name')
+    ->get()
+    ->map(fn ($partner) => [
+        'id' => $partner->id,
+        'slug' => $partner->slug,
+        'logo' => $partner->logo_path,
+        'name' => $partner->name,
+        'intro' => $partner->intro,
+        'website' => '',
+        'projects_count' => $partner->projects_count,
+    ])->all();
+if ($cp_live_partners) {
+    $cp_partners = $cp_live_partners;
+    $cp_counts = collect($cp_partners)->pluck('projects_count', 'slug');
+}
 
 if (!function_exists('cp_srcset')) {
     function cp_srcset($path) {
@@ -117,13 +140,14 @@ if (!function_exists('cp_srcset')) {
         $base = $i['dirname'] . '/' . $i['filename'];
         $out = array(url($path) . ' 1600w');
         foreach (array('300x100' => 300, '1024x341' => 1024, '768x256' => 768, '1536x512' => 1536) as $s => $w) {
-            $out[] = url($base . '-' . $s . '.' . $i['extension']) . ' ' . $w . 'w';
+            $candidate = $base . '-' . $s . '.' . $i['extension'];
+            if (file_exists(public_path($candidate))) $out[] = url($candidate) . ' ' . $w . 'w';
         }
         return implode(', ', $out);
     }
 }
 if (!function_exists('cp_profile_url')) {
-    function cp_profile_url($p) { return url('partner.php') . '?slug=' . urlencode($p['slug']); }
+    function cp_profile_url($p) { return route('builders.show', $p['slug']); }
 }
 
 ?>
@@ -280,7 +304,7 @@ if (!function_exists('cp_profile_url')) {
 				</div>
 <?php endif; ?>
 <?php foreach ($cp_partners as $cp):
-    $cp_count   = count(isset($cp['projects']) ? $cp['projects'] : array());
+    $cp_count   = (int) ($cp_counts[$cp['slug']] ?? 0);
     $cp_profile = cp_profile_url($cp);
     $cp_name    = htmlspecialchars($cp['name'], ENT_QUOTES, 'UTF-8');
     $cp_intro   = isset($cp['intro']) ? $cp['intro'] : '';

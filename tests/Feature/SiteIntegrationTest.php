@@ -3,11 +3,17 @@
 namespace Tests\Feature;
 
 use App\Models\Admin;
+use App\Models\Builder;
 use App\Models\CallRequest;
 use App\Models\Page;
+use App\Mail\ProjectEnquiryReceived;
+use App\Models\Project;
+use Database\Seeders\PropertyCatalogSeeder;
+use Database\Seeders\ProjectEnquirySeeder;
 use Database\Seeders\PageSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class SiteIntegrationTest extends TestCase
@@ -31,8 +37,10 @@ class SiteIntegrationTest extends TestCase
         $this->assertFileExists(public_path('assets/css/site.css'));
         $this->get('/')
             ->assertOk()
-            ->assertSee('assets/css/site.css?v=7', false)
+            ->assertSee('assets/css/site.css?v=9', false)
             ->assertSee('assets/js/site.js?v=2', false)
+            ->assertSee('/builders/elegant-lotus-court', false)
+            ->assertDontSee('partner logo → featured projects', false)
             ->assertSee('Luxury-Waterfront-Tower-at-Sunset-1-1-1-1-1-1.png', false);
         $this->assertStringContainsString(
             'background-size:cover!important',
@@ -174,5 +182,75 @@ class SiteIntegrationTest extends TestCase
             ->assertDontSee('localhost', false)
             ->assertSee('https://good-lawngreen-partridge-99.hostingersite.com/assets/site.css', false)
             ->assertSee('https:\/\/good-lawngreen-partridge-99.hostingersite.com\/assets\/site.js', false);
+    }
+
+    public function test_builder_projects_and_project_enquiries_work_end_to_end(): void
+    {
+        Mail::fake();
+        $this->seed(PageSeeder::class);
+        $this->seed(PropertyCatalogSeeder::class);
+
+        $this->get('/channel-partners.php')
+            ->assertOk()
+            ->assertSee('/builders/aurum-estates', false)
+            ->assertSee('6 Projects');
+        $this->get('/builders/aurum-estates')
+            ->assertOk()
+            ->assertSee('Projects by')
+            ->assertSee('/projects/aurum-veranda', false);
+        $project = Project::where('slug', 'aurum-veranda')->firstOrFail();
+        $this->get('/projects/aurum-veranda')
+            ->assertOk()
+            ->assertSee('Enquire About Aurum Veranda')
+            ->assertSee('Curated Gallery');
+
+        $this->post(route('projects.enquiries.store', $project), [
+            'name' => 'Aditi Mehta',
+            'mobile' => '+91 98200 11223',
+            'email' => 'aditi@example.com',
+            'preferred_configuration' => '3 BHK Veranda',
+            'message' => 'Please arrange a private viewing.',
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('project_enquiries', [
+            'project_id' => $project->id,
+            'name' => 'Aditi Mehta',
+            'status' => 'new',
+        ]);
+        Mail::assertSent(ProjectEnquiryReceived::class, fn ($mail) => $mail->hasTo('abc@gmail.com'));
+
+        $admin = Admin::create(['name' => 'Admin', 'email' => 'projects@example.com', 'password' => 'password']);
+        $this->actingAs($admin, 'admin')
+            ->get(route('admin.project-enquiries.index'))
+            ->assertOk()
+            ->assertSee('Aditi Mehta')
+            ->assertSee('Aurum Veranda');
+        $this->actingAs($admin, 'admin')
+            ->get(route('admin.catalog.index'))
+            ->assertOk()
+            ->assertSee('Partners & Projects')
+            ->assertSee('Aurum Veranda');
+        $this->actingAs($admin, 'admin')
+            ->get(route('admin.catalog.projects.edit', $project))
+            ->assertOk()
+            ->assertSee('Key highlights')
+            ->assertSee('Add more gallery photos');
+
+        $this->seed(ProjectEnquirySeeder::class);
+        $this->assertDatabaseCount('project_enquiries', 21);
+
+        $deletableProject = Project::where('slug', 'aurum-horizon')->firstOrFail();
+        $projectPageId = $deletableProject->page_id;
+        $this->actingAs($admin, 'admin')->delete(route('admin.catalog.projects.destroy', $deletableProject))->assertRedirect(route('admin.catalog.index'));
+        $this->assertDatabaseMissing('projects', ['id' => $deletableProject->id]);
+        $this->assertDatabaseMissing('pages', ['id' => $projectPageId]);
+
+        $deletablePartner = Builder::where('slug', 'sapphire-landmark')->firstOrFail();
+        $partnerProjectIds = $deletablePartner->projects()->pluck('id')->all();
+        $this->actingAs($admin, 'admin')->delete(route('admin.catalog.builders.destroy', $deletablePartner))->assertRedirect(route('admin.catalog.index'));
+        $this->assertDatabaseMissing('builders', ['id' => $deletablePartner->id]);
+        foreach ($partnerProjectIds as $partnerProjectId) {
+            $this->assertDatabaseMissing('projects', ['id' => $partnerProjectId]);
+        }
     }
 }

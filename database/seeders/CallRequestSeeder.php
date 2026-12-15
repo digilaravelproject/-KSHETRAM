@@ -20,6 +20,16 @@ class CallRequestSeeder extends Seeder
             ['Myra Joshi', '+91 98200 11008', 'myra.joshi@example.com', 'Resale Property', 'Morning', 'Need assistance selling and upgrading my current apartment.', 'Our Services'],
             ['Reyansh Malhotra', '+91 98200 11009', 'reyansh.m@example.com', 'Project Information', 'Afternoon', 'Please send the brochure and RERA details for current projects.', 'Channel Partners'],
             ['Sara Iyer', '+91 98200 11010', 'sara.iyer@example.com', 'Property Consultation', 'Evening', 'I need help creating a shortlist based on my budget.', 'Contact Us'],
+            ['Advait Kulkarni', '+91 98200 11011', 'advait.kulkarni@example.com', '3 BHK Property', 'Morning', 'Looking for a three-bedroom home with strong connectivity.', 'Homepage'],
+            ['Kiara Menon', '+91 98200 11012', 'kiara.menon@example.com', 'Site Visit', 'Weekend', 'Please schedule a private viewing this weekend.', 'Channel Partners'],
+            ['Dhruv Bansal', '+91 98200 11013', 'dhruv.bansal@example.com', 'Investment Advisory', 'Afternoon', 'Interested in early-stage projects with appreciation potential.', 'Our Services'],
+            ['Aisha Fernandes', '+91 98200 11014', 'aisha.fernandes@example.com', 'Ready to Move', 'Evening', 'Need ready-to-move options close to Lower Parel.', 'Contact Us'],
+            ['Rohan Chawla', '+91 98200 11015', 'rohan.chawla@example.com', 'Luxury Apartment', 'Morning', 'Please share premium sea-view options and floor plans.', 'Homepage'],
+            ['Meera Sethi', '+91 98200 11016', 'meera.sethi@example.com', 'Home Upgrade', 'Afternoon', 'Planning to upgrade from a two-bedroom to a larger home.', 'Packages'],
+            ['Neil Dsouza', '+91 98200 11017', 'neil.dsouza@example.com', 'Project Information', 'Evening', 'Would like possession dates and payment plans for shortlisted projects.', 'Channel Partners'],
+            ['Tara Agrawal', '+91 98200 11018', 'tara.agrawal@example.com', '2 BHK Property', 'Morning', 'Searching for a two-bedroom property near business districts.', 'Homepage'],
+            ['Yash Oberoi', '+91 98200 11019', 'yash.oberoi@example.com', 'Premium Package', 'Weekend', 'I would like to understand the premium advisory service.', 'Packages'],
+            ['Naina Krishnan', '+91 98200 11020', 'naina.krishnan@example.com', 'Property Consultation', 'Afternoon', 'Please call to discuss budget, location and configuration choices.', 'Contact Us'],
         ];
 
         foreach ($rows as [$name, $mobile, $email, $interest, $time, $message, $source]) {

@@ -271,13 +271,11 @@ There is no charge, and nobody else sees your details.</div>
 <label for="form-field-interest" class="elementor-field-label">Interested in *</label>
 <div class="elementor-field elementor-select-wrapper remove-before ">
 <div class="select-caret-down-wrapper"><svg aria-hidden="true" class="e-font-icon-svg e-eicon-caret-down" viewbox="0 0 571.4 571.4" xmlns="http://www.w3.org/2000/svg"><path d="M571 393Q571 407 561 418L311 668Q300 679 286 679T261 668L11 418Q0 407 0 393T11 368 36 357H536Q550 357 561 368T571 393Z"></path></svg></div>
+<?php $selectedInterest = (string) request()->query('interest', ''); ?>
 <select name="form_fields[interest]" id="form-field-interest" class="elementor-field-textual elementor-size-sm" required="required">
-<option value="Property">Property</option>
-<option value="Project">Project</option>
-<option value="Channel Partnership">Channel Partnership</option>
-<option value="Services">Services</option>
-<option value="Package">Package</option>
-<option value="General">General</option>
+<?php foreach (['Property', 'Project', 'Residential Properties', 'Commercial Properties', 'Land & Plots', 'Projects & New Launches', 'Investment Opportunities', 'Channel Partnership', 'Services', 'Package', 'General'] as $interestOpt): ?>
+<option value="<?= e($interestOpt) ?>"<?= $selectedInterest === $interestOpt ? ' selected' : '' ?>><?= e($interestOpt) ?></option>
+<?php endforeach; ?>
 </select>
 </div>
 </div>

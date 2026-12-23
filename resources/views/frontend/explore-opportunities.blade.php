@@ -12,6 +12,7 @@ $opportunities = [
         'num'      => '01',
         'slug'     => 'residential-properties',
         'title'    => '1. Residential Properties',
+        'interest' => 'Residential Properties',
         'subtitle' => 'Spaces to Live. Places to Belong.',
         'image'    => 'assets/uploads/services/04-bungalows-farmhouses.webp',
         'alt'      => 'Residential Properties',
@@ -21,6 +22,7 @@ $opportunities = [
         'num'      => '02',
         'slug'     => 'commercial-properties',
         'title'    => '2. Commercial Properties',
+        'interest' => 'Commercial Properties',
         'subtitle' => 'Strategic Spaces. Meaningful Business Opportunities.',
         'image'    => 'assets/uploads/services/02-na-commercial-land.webp',
         'alt'      => 'Commercial Properties',
@@ -30,6 +32,7 @@ $opportunities = [
         'num'      => '03',
         'slug'     => 'land-and-plots',
         'title'    => '3. Land & Plots',
+        'interest' => 'Land & Plots',
         'subtitle' => 'The Foundation of Possibility. The Promise of Tomorrow.',
         'image'    => 'assets/uploads/services/01-agricultural-land.webp',
         'alt'      => 'Land and Plots',
@@ -39,6 +42,7 @@ $opportunities = [
         'num'      => '04',
         'slug'     => 'projects-and-new-launches',
         'title'    => '4. Projects & New Launches',
+        'interest' => 'Projects & New Launches',
         'subtitle' => 'New Developments. New Perspectives. New Possibilities.',
         'image'    => 'assets/uploads/services/03-plots-gated-community.webp',
         'alt'      => 'Projects and New Launches',
@@ -48,6 +52,7 @@ $opportunities = [
         'num'      => '05',
         'slug'     => 'investment-opportunities',
         'title'    => '5. Investment Opportunities',
+        'interest' => 'Investment Opportunities',
         'subtitle' => 'Recognising Potential. Creating Enduring Value.',
         'image'    => 'assets/uploads/services/06-real-estate-investments.webp',
         'alt'      => 'Investment Opportunities',
@@ -262,7 +267,7 @@ $opp_arrow = '<svg aria-hidden="true" class="e-font-icon-svg e-fas-arrow-right" 
                                         <h2 class="opp-zig-title"><?= opp_e($opp['title']) ?></h2>
                                         <p class="opp-zig-subtitle"><?= opp_e($opp['subtitle']) ?></p>
                                         <p class="opp-zig-desc"><?= opp_e($opp['desc']) ?></p>
-                                        <a class="opp-cta-btn" href="<?= url('contact.php') ?>">
+                                        <a class="opp-cta-btn" href="<?= url('contact.php?interest=' . urlencode($opp['interest'])) ?>">
                                             <span>Request a Call</span><?= $opp_arrow ?>
                                         </a>
                                     </div>

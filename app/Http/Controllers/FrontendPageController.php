@@ -110,6 +110,7 @@ class FrontendPageController extends Controller
             json_encode($partnerBase).'+"/"+encodeURIComponent(card.dataset.slug);});document.addEventListener("keydown",function(event){if(event.key!=="Enter"&&event.key!==" ")return;var card=event.target.closest(".kr-pcard[data-slug]");if(!card)return;event.preventDefault();window.location.href='.
             json_encode($partnerBase).'+"/"+encodeURIComponent(card.dataset.slug);});})();</script>';
         $html = str_ireplace('</body>', $partnerNavigation.'</body>', $html);
+        $html = $this->syncContactInterestOptions($html);
 
         $html = preg_replace(
             '/assets\/css\/site\.css(?:\?v=\d+)?/',
@@ -164,6 +165,55 @@ class FrontendPageController extends Controller
             $escapedRoot,
             $html
         ) ?? $html;
+    }
+
+    private function syncContactInterestOptions(string $html): string
+    {
+        if (! str_contains($html, 'form-field-interest')) {
+            return $html;
+        }
+
+        $extraOptions = [
+            'Residential Properties',
+            'Commercial Properties',
+            'Land & Plots',
+            'Projects & New Launches',
+            'Investment Opportunities',
+        ];
+        $selectedInterest = (string) request()->query('interest', '');
+
+        $html = preg_replace_callback(
+            '/(<select\b[^>]*\bid=["\']form-field-interest["\'][^>]*>)(.*?)(<\/select>)/is',
+            static function (array $matches) use ($extraOptions, $selectedInterest): string {
+                $inner = $matches[2];
+                foreach ($extraOptions as $opt) {
+                    if (! str_contains($inner, 'value="'.$opt.'"') && ! str_contains($inner, "value='".$opt."'")) {
+                        $escaped = e($opt);
+                        $inner .= "\n".'<option value="'.$escaped.'">'.$escaped.'</option>';
+                    }
+                }
+                if ($selectedInterest !== '') {
+                    $inner = preg_replace('/\s+selected(?:=["\'][^"\']*["\'])?/i', '', $inner) ?? $inner;
+                    $quoted = preg_quote(e($selectedInterest), '/');
+                    $inner = preg_replace(
+                        '/(<option\b[^>]*\bvalue=["\']'.$quoted.'["\'])([^>]*>)/i',
+                        '$1 selected$2',
+                        $inner,
+                        1
+                    ) ?? $inner;
+                }
+
+                return $matches[1].$inner.$matches[3];
+            },
+            $html
+        ) ?? $html;
+
+        if (! str_contains($html, 'kr-interest-autoselect')) {
+            $script = '<script id="kr-interest-autoselect">(function(){var p=new URLSearchParams(window.location.search).get("interest"),s=document.getElementById("form-field-interest");if(p&&s){for(var i=0;i<s.options.length;i++){if(s.options[i].value===p){s.selectedIndex=i;break;}}}})();</script>';
+            $html = str_ireplace('</body>', $script.'</body>', $html);
+        }
+
+        return $html;
     }
 
     private function syncActiveNavMenu(string $html): string

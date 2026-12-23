@@ -55,6 +55,19 @@ class FrontendPageController extends Controller
     public function refreshAssetVersions(string $html): string
     {
         $html = $this->rewriteLocalOrigins($html);
+        if (! str_contains($html, 'process-and-guidance.php')) {
+            $html = preg_replace_callback(
+                '/(<li\b[^>]*>\s*<a\b[^>]*href=["\'][^"\']*services\.php["\'][^>]*>.*?<\/a>\s*<\/li>)/is',
+                static function (array $matches): string {
+                    $tabIndex = str_contains($matches[1], 'tabindex="-1"') ? ' tabindex="-1"' : '';
+                    $pgItem = '<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-712'.nav_li('process-and-guidance').'">'
+                        .'<a href="'.url('process-and-guidance.php').'"'.nav_aria('process-and-guidance').' class="elementor-item'.nav_a('process-and-guidance').' menu-link"'.$tabIndex.'>Process &amp; Guidance</a></li>';
+
+                    return $matches[1]."\n".$pgItem;
+                },
+                $html
+            ) ?? $html;
+        }
         $html = preg_replace(
             '~\/\* partner logo → featured projects \*\/.*?\/\* thumbs inside cards \*\/~s',
             '/* Partner logos navigate directly to builder profiles. */'.PHP_EOL.'  /* thumbs inside cards */',

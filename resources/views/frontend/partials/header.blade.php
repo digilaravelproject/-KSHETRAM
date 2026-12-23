@@ -5,16 +5,20 @@
 		<div class="elementor-element elementor-element-6aa09c8d e-con-full e-flex e-con e-child" data-id="6aa09c8d" data-element_type="container" data-e-type="container">
 				<div class="elementor-element elementor-element-4353b70b elementor-widget elementor-widget-image" data-id="4353b70b" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
 				<div class="elementor-widget-container">
-															<img fetchpriority="high" width="1254" height="1254" src="<?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-1.png') ?>" class="attachment-full size-full wp-image-470" alt="" srcset="<?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-1.png') ?> 1254w, <?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-1-300x300.png') ?> 300w, <?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-1-1024x1024.png') ?> 1024w, <?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-1-150x150.png') ?> 150w, <?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-1-768x768.png') ?> 768w" sizes="(max-width: 1254px) 100vw, 1254px">															</div>
+															<img fetchpriority="high" width="1254" height="1254" src="<?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-1.png') ?>" class="attachment-full size-full wp-image-470" alt="" srcset="<?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-1.png') ?> 1254w, <?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-1-300x300.png') ?> 300w, <?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-1-1024x1024.png') ?> 1024w, <?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-1-150x150.png') ?> 150w, <?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-1-768x768.png') ?> 768w" sizes="(max-width: 1254px) 100vw, 1254px"><span class="kr-logo-tm" aria-hidden="true">TM</span>															</div>
 				</div>
 		<div class="elementor-element elementor-element-5c794e8c e-con-full e-flex e-con e-child" data-id="5c794e8c" data-element_type="container" data-e-type="container">
 				<div class="elementor-element elementor-element-3bd94392 elementor-widget elementor-widget-heading" data-id="3bd94392" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-					<p class="elementor-heading-title elementor-size-default">KSHETRAM<sup style="font-size:.90em;font-weight:500;letter-spacing:0;line-height:1;margin-left:2px;position:relative;top:-.3em;vertical-align:baseline">™</sup></p>				</div>
+					<p class="elementor-heading-title elementor-size-default">KSHETRAM</p>				</div>
 				</div>
 				<div class="elementor-element elementor-element-7154895b elementor-widget elementor-widget-heading" data-id="7154895b" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
 					<p class="elementor-heading-title elementor-size-default">REALTY</p>				</div>
+				</div>
+				<div class="elementor-element kr-brand-tagline-wrap elementor-widget elementor-widget-heading" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<p class="elementor-heading-title elementor-size-default kr-brand-tagline">LEGACY. TRUST. ASSURANCE.</p>				</div>
 				</div>
 				</div>
 				</div>
@@ -67,16 +71,20 @@
 		<div class="elementor-element elementor-element-4d42e18 e-con-full e-flex e-con e-child" data-id="4d42e18" data-element_type="container" data-e-type="container">
 				<div class="elementor-element elementor-element-524d8d9 elementor-widget elementor-widget-image" data-id="524d8d9" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
 				<div class="elementor-widget-container">
-															<img width="1254" height="1254" src="<?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1.png') ?>" class="attachment-full size-full wp-image-311" alt="" srcset="<?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1.png') ?> 1254w, <?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-300x300.png') ?> 300w, <?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-1024x1024.png') ?> 1024w, <?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-150x150.png') ?> 150w, <?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-768x768.png') ?> 768w" sizes="(max-width: 1254px) 100vw, 1254px">															</div>
+															<img width="1254" height="1254" src="<?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1.png') ?>" class="attachment-full size-full wp-image-311" alt="" srcset="<?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1.png') ?> 1254w, <?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-300x300.png') ?> 300w, <?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-1024x1024.png') ?> 1024w, <?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-150x150.png') ?> 150w, <?= url('assets/uploads/2026/11/Golden-Ribbon-Monogram-Icon-1-768x768.png') ?> 768w" sizes="(max-width: 1254px) 100vw, 1254px"><span class="kr-logo-tm" aria-hidden="true">TM</span>															</div>
 				</div>
 		<div class="elementor-element elementor-element-c437044 e-con-full e-flex e-con e-child" data-id="c437044" data-element_type="container" data-e-type="container">
 				<div class="elementor-element elementor-element-3de7875 elementor-widget elementor-widget-heading" data-id="3de7875" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-					<p class="elementor-heading-title elementor-size-default">KSHETRAM<sup style="font-size:.90em;font-weight:500;letter-spacing:0;line-height:1;margin-left:2px;position:relative;top:-.3em;vertical-align:baseline">™</sup></p>				</div>
+					<p class="elementor-heading-title elementor-size-default">KSHETRAM</p>				</div>
 				</div>
 				<div class="elementor-element elementor-element-dbfc10a elementor-widget elementor-widget-heading" data-id="dbfc10a" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
 					<p class="elementor-heading-title elementor-size-default">REALTY</p>				</div>
+				</div>
+				<div class="elementor-element kr-brand-tagline-wrap elementor-widget elementor-widget-heading" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<p class="elementor-heading-title elementor-size-default kr-brand-tagline">LEGACY. TRUST. ASSURANCE.</p>				</div>
 				</div>
 				</div>
 				</div>

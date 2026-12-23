@@ -69,6 +69,20 @@ class FrontendPageController extends Controller
             ) ?? $html;
         }
         $html = $this->syncActiveNavMenu($html);
+        if (str_contains($html, 'elementor-606') && ! str_contains($html, 'kr-about-cta-row')) {
+            $ctaRow = '<div class="kr-about-cta-row">'
+                .'<a class="kr-about-cta-btn" href="#partner-projects">Explore Opportunities</a>'
+                .'<a class="kr-about-cta-btn" href="#partners">Explore Partners</a>'
+                .'<a class="kr-about-cta-btn" href="#packages">View Packages</a>'
+                .'<a class="kr-about-cta-btn" href="#request-a-call">Request a Call</a>'
+                .'</div>';
+            $html = preg_replace(
+                '/(<div\b[^>]*\belementor-element-7766fe8d\b[^>]*>\s*<\/div>\s*<\/div>\s*<\/div>)(\s*<\/div>\s*<\/div>)/is',
+                '$1'.$ctaRow.'$2',
+                $html,
+                1
+            ) ?? $html;
+        }
         $html = preg_replace(
             '~\/\* partner logo → featured projects \*\/.*?\/\* thumbs inside cards \*\/~s',
             '/* Partner logos navigate directly to builder profiles. */'.PHP_EOL.'  /* thumbs inside cards */',
@@ -98,7 +112,7 @@ class FrontendPageController extends Controller
 
         $html = preg_replace(
             '/assets\/css\/site\.css(?:\?v=\d+)?/',
-            'assets/css/site.css?v=10',
+            'assets/css/site.css?v=12',
             $html
         ) ?? $html;
         $html = preg_replace(
@@ -170,6 +184,28 @@ class FrontendPageController extends Controller
         return preg_replace_callback(
             '/<header\b[^>]*>.*?<\/header>/is',
             static function (array $headerMatch) use ($activeTarget, $basePath): string {
+                $headerHtml = $headerMatch[0];
+                // Ensure circled TM badge sits on the logo icon corner and remove inline ™ from KSHETRAM text
+                $headerHtml = preg_replace(
+                    '/(<div\b[^>]*\belementor-element-(?:4353b70b|524d8d9)\b[^>]*>.*?<img\b[^>]*>)(?!\s*<span\b[^>]*kr-logo-tm)/is',
+                    '$1<span class="kr-logo-tm" aria-hidden="true">TM</span>',
+                    $headerHtml
+                ) ?? $headerHtml;
+                $headerHtml = preg_replace(
+                    '/(KSHETRAM)\s*(?:™|&trade;|<sup\b[^>]*>.*?<\/sup>)/is',
+                    '$1',
+                    $headerHtml
+                ) ?? $headerHtml;
+                // Ensure 3rd tagline line is present below REALTY
+                if (! str_contains($headerHtml, 'kr-brand-tagline')) {
+                    $taglineBlock = '<div class="elementor-element kr-brand-tagline-wrap elementor-widget elementor-widget-heading" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default"><div class="elementor-widget-container"><p class="elementor-heading-title elementor-size-default kr-brand-tagline">LEGACY. TRUST. ASSURANCE.</p></div></div>';
+                    $headerHtml = preg_replace(
+                        '/(<div\b[^>]*\belementor-element-(?:7154895b|dbfc10a)\b[^>]*>.*?<\/div>\s*<\/div>)/is',
+                        '$1'.$taglineBlock,
+                        $headerHtml
+                    ) ?? $headerHtml;
+                }
+
                 return preg_replace_callback(
                     '/<li\b([^>]*)>\s*<a\b([^>]*)>(.*?)<\/a>\s*<\/li>/is',
                     static function (array $itemMatch) use ($activeTarget, $basePath): string {
@@ -204,8 +240,8 @@ class FrontendPageController extends Controller
 
                         return '<li'.$liAttrs.'><a'.$aAttrs.'>'.$label.'</a></li>';
                     },
-                    $headerMatch[0]
-                ) ?? $headerMatch[0];
+                    $headerHtml
+                ) ?? $headerHtml;
             },
             $html
         ) ?? $html;

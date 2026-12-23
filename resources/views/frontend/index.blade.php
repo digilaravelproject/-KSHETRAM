@@ -456,6 +456,12 @@ $page = [
 				</div>
 				</div>
 				</div>
+		<div class="kr-about-cta-row">
+			<a class="kr-about-cta-btn" href="#partner-projects">Explore Opportunities</a>
+			<a class="kr-about-cta-btn" href="#partners">Explore Partners</a>
+			<a class="kr-about-cta-btn" href="#packages">View Packages</a>
+			<a class="kr-about-cta-btn" href="#request-a-call">Request a Call</a>
+		</div>
 					</div>
 				</div>
 				<?php kr_render_offer(); ?>

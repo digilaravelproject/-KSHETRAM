@@ -19,6 +19,7 @@ $frontendPages = [
     'about.php' => ['about', 'frontend.about'],
     'channel-partners.php' => ['channel-partners', 'frontend.partners'],
     'services.php' => ['services', 'frontend.services'],
+    'process-and-guidance.php' => ['process-and-guidance', 'frontend.process-and-guidance'],
     'how-we-work.php' => ['how-we-work', 'frontend.how'],
     'packages.php' => ['packages', 'frontend.packages'],
     'contact.php' => ['contact', 'frontend.contact'],

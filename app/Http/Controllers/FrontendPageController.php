@@ -20,14 +20,20 @@ class FrontendPageController extends Controller
     public function renderPage(Page $pageRecord): Response|View
     {
         if ($pageRecord->slug === 'channel-partners') {
-            return $this->defaultView($pageRecord);
+            $html = $this->defaultView($pageRecord)->render();
+
+            return response($this->applySharedHeaderFooter($html))
+                ->header('Content-Type', 'text/html; charset=UTF-8');
         }
         if ($pageRecord->content_html) {
             return response($this->refreshAssetVersions($pageRecord->content_html))
                 ->header('Content-Type', 'text/html; charset=UTF-8');
         }
 
-        return $this->defaultView($pageRecord);
+        $html = $this->defaultView($pageRecord)->render();
+
+        return response($this->applySharedHeaderFooter($html))
+            ->header('Content-Type', 'text/html; charset=UTF-8');
     }
 
     public function defaultView(Page $pageRecord): View
@@ -54,6 +60,7 @@ class FrontendPageController extends Controller
 
     public function refreshAssetVersions(string $html): string
     {
+        $html = $this->applySharedHeaderFooter($html, false);
         $html = $this->rewriteLocalOrigins($html);
         if (! str_contains($html, 'process-and-guidance.php')) {
             $html = preg_replace_callback(
@@ -173,37 +180,27 @@ class FrontendPageController extends Controller
             return $html;
         }
 
-        $extraOptions = [
+        $options = [
             'Residential Properties',
             'Commercial Properties',
             'Land & Plots',
             'Projects & New Launches',
             'Investment Opportunities',
+            'Packages',
         ];
         $selectedInterest = (string) request()->query('interest', '');
 
         $html = preg_replace_callback(
             '/(<select\b[^>]*\bid=["\']form-field-interest["\'][^>]*>)(.*?)(<\/select>)/is',
-            static function (array $matches) use ($extraOptions, $selectedInterest): string {
-                $inner = $matches[2];
-                foreach ($extraOptions as $opt) {
-                    if (! str_contains($inner, 'value="'.$opt.'"') && ! str_contains($inner, "value='".$opt."'")) {
-                        $escaped = e($opt);
-                        $inner .= "\n".'<option value="'.$escaped.'">'.$escaped.'</option>';
-                    }
-                }
-                if ($selectedInterest !== '') {
-                    $inner = preg_replace('/\s+selected(?:=["\'][^"\']*["\'])?/i', '', $inner) ?? $inner;
-                    $quoted = preg_quote(e($selectedInterest), '/');
-                    $inner = preg_replace(
-                        '/(<option\b[^>]*\bvalue=["\']'.$quoted.'["\'])([^>]*>)/i',
-                        '$1 selected$2',
-                        $inner,
-                        1
-                    ) ?? $inner;
+            static function (array $matches) use ($options, $selectedInterest): string {
+                $inner = '';
+                foreach ($options as $opt) {
+                    $escaped = e($opt);
+                    $selected = $selectedInterest === $opt ? ' selected' : '';
+                    $inner .= "\n".'<option value="'.$escaped.'"'.$selected.'>'.$escaped.'</option>';
                 }
 
-                return $matches[1].$inner.$matches[3];
+                return $matches[1].$inner."\n".$matches[3];
             },
             $html
         ) ?? $html;
@@ -211,6 +208,42 @@ class FrontendPageController extends Controller
         if (! str_contains($html, 'kr-interest-autoselect')) {
             $script = '<script id="kr-interest-autoselect">(function(){var p=new URLSearchParams(window.location.search).get("interest"),s=document.getElementById("form-field-interest");if(p&&s){for(var i=0;i<s.options.length;i++){if(s.options[i].value===p){s.selectedIndex=i;break;}}}})();</script>';
             $html = str_ireplace('</body>', $script.'</body>', $html);
+        }
+
+        return $html;
+    }
+
+    public function applySharedHeaderFooter(string $html, bool $syncNav = true): string
+    {
+        $headerPath = storage_path('app/cms/header.html');
+        if (is_file($headerPath)) {
+            $sharedHeader = (string) file_get_contents($headerPath);
+            if ($sharedHeader !== '') {
+                $html = preg_replace(
+                    '/<header\b[^>]*data-elementor-type=["\']header["\'][^>]*>.*?<\/header>/is',
+                    $sharedHeader,
+                    $html,
+                    1
+                ) ?? $html;
+            }
+        }
+
+        $footerPath = storage_path('app/cms/footer.html');
+        if (is_file($footerPath)) {
+            $sharedFooter = (string) file_get_contents($footerPath);
+            if ($sharedFooter !== '') {
+                $html = preg_replace(
+                    '/<footer\b[^>]*data-elementor-type=["\']footer["\'][^>]*>.*?<\/footer>/is',
+                    $sharedFooter,
+                    $html,
+                    1
+                ) ?? $html;
+            }
+        }
+
+        if ($syncNav) {
+            $html = $this->rewriteLocalOrigins($html);
+            $html = $this->syncActiveNavMenu($html);
         }
 
         return $html;

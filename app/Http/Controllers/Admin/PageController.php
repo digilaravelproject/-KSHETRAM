@@ -58,7 +58,47 @@ class PageController extends Controller
             'updated_by' => Auth::guard('admin')->id(),
         ]);
 
+        $this->syncSharedHeaderFooter($validated['content_html'], $page);
+
         return response()->json(['message' => $page->title.' was updated successfully.']);
+    }
+
+    private function syncSharedHeaderFooter(string $html, Page $sourcePage): void
+    {
+        $dir = storage_path('app/cms');
+        File::ensureDirectoryExists($dir);
+
+        $header = null;
+        if (preg_match('/<header\b[^>]*data-elementor-type=["\']header["\'][^>]*>.*?<\/header>/is', $html, $hm)) {
+            $header = $hm[0];
+            File::put($dir.DIRECTORY_SEPARATOR.'header.html', $header);
+        }
+
+        $footer = null;
+        if (preg_match('/<footer\b[^>]*data-elementor-type=["\']footer["\'][^>]*>.*?<\/footer>/is', $html, $fm)) {
+            $footer = $fm[0];
+            File::put($dir.DIRECTORY_SEPARATOR.'footer.html', $footer);
+        }
+
+        if ($header === null && $footer === null) {
+            return;
+        }
+
+        Page::whereKeyNot($sourcePage->id)
+            ->whereNotNull('content_html')
+            ->get()
+            ->each(function (Page $other) use ($header, $footer): void {
+                $updated = (string) $other->content_html;
+                if ($header !== null) {
+                    $updated = preg_replace('/<header\b[^>]*data-elementor-type=["\']header["\'][^>]*>.*?<\/header>/is', $header, $updated, 1) ?? $updated;
+                }
+                if ($footer !== null) {
+                    $updated = preg_replace('/<footer\b[^>]*data-elementor-type=["\']footer["\'][^>]*>.*?<\/footer>/is', $footer, $updated, 1) ?? $updated;
+                }
+                if ($updated !== $other->content_html) {
+                    $other->update(['content_html' => $updated]);
+                }
+            });
     }
 
     public function upload(Request $request): JsonResponse

@@ -250,6 +250,55 @@ if (! function_exists('svc_e')) {
                             padding: 64px 40px;
                             border-bottom: 1px solid #E7DBC4;
                         }
+                        .pg-pillars-section {
+                            background: #FFFFFF;
+                            width: 100%;
+                            padding: 28px 40px 44px;
+                            border-bottom: 1px solid #E7DBC4;
+                        }
+                        .pg-pillars-inner {
+                            max-width: 1350px;
+                            margin: 0 auto;
+                            display: flex;
+                            flex-wrap: wrap;
+                            justify-content: center;
+                            gap: 16px;
+                        }
+                        .pg-pillar-pill {
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 12px;
+                            padding: 10px 22px 10px 12px;
+                            border: 1px solid #E7DBC4;
+                            border-radius: 999px;
+                            background: #FFFFFF;
+                            box-shadow: 0 4px 14px rgba(70, 45, 5, 0.04);
+                        }
+                        .pg-pillar-num {
+                            width: 34px;
+                            height: 34px;
+                            border-radius: 50%;
+                            background: #D4A857;
+                            color: #2E1D03;
+                            font-family: 'Instrument Serif', Georgia, serif;
+                            font-style: italic;
+                            font-size: 16px;
+                            display: inline-flex;
+                            align-items: center;
+                            justify-content: center;
+                            flex-shrink: 0;
+                        }
+                        .pg-pillar-text {
+                            font-family: 'Albert Sans', sans-serif;
+                            font-size: 14px;
+                            font-weight: 700;
+                            color: #2E1D03;
+                            white-space: nowrap;
+                        }
+                        @media (max-width: 767px) {
+                            .pg-pillars-section { padding: 20px 18px 32px; }
+                            .pg-pillar-pill { width: 100%; justify-content: flex-start; }
+                        }
                         .svc-note-inner {
                             max-width: 1050px;
                             margin: 0 auto;
@@ -413,6 +462,28 @@ if (! function_exists('svc_e')) {
                                     </div>
                                 </div>
                             </div>
+
+                            <!-- 4 Process Pillars -->
+                            <section class="pg-pillars-section" data-element_type="container" data-theme-label="Process Pillars">
+                                <div class="pg-pillars-inner">
+                                    <div class="pg-pillar-pill">
+                                        <span class="pg-pillar-num">01</span>
+                                        <span class="pg-pillar-text">Understood in person</span>
+                                    </div>
+                                    <div class="pg-pillar-pill">
+                                        <span class="pg-pillar-num">02</span>
+                                        <span class="pg-pillar-text">Curated, never crowded</span>
+                                    </div>
+                                    <div class="pg-pillar-pill">
+                                        <span class="pg-pillar-num">03</span>
+                                        <span class="pg-pillar-text">Presented with clarity</span>
+                                    </div>
+                                    <div class="pg-pillar-pill">
+                                        <span class="pg-pillar-num">04</span>
+                                        <span class="pg-pillar-text">Supported until the keys</span>
+                                    </div>
+                                </div>
+                            </section>
 
                             <!-- 6 Alternating Service Sections -->
 <?php foreach ($services as $index => $svc):

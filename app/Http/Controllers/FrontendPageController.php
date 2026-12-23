@@ -60,14 +60,15 @@ class FrontendPageController extends Controller
                 '/(<li\b[^>]*>\s*<a\b[^>]*href=["\'][^"\']*services\.php["\'][^>]*>.*?<\/a>\s*<\/li>)/is',
                 static function (array $matches): string {
                     $tabIndex = str_contains($matches[1], 'tabindex="-1"') ? ' tabindex="-1"' : '';
-                    $pgItem = '<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-712'.nav_li('process-and-guidance').'">'
-                        .'<a href="'.url('process-and-guidance.php').'"'.nav_aria('process-and-guidance').' class="elementor-item'.nav_a('process-and-guidance').' menu-link"'.$tabIndex.'>Process &amp; Guidance</a></li>';
+                    $pgItem = '<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-712">'
+                        .'<a href="'.url('process-and-guidance.php').'" class="elementor-item menu-link"'.$tabIndex.'>Process &amp; Guidance</a></li>';
 
                     return $matches[1]."\n".$pgItem;
                 },
                 $html
             ) ?? $html;
         }
+        $html = $this->syncActiveNavMenu($html);
         $html = preg_replace(
             '~\/\* partner logo → featured projects \*\/.*?\/\* thumbs inside cards \*\/~s',
             '/* Partner logos navigate directly to builder profiles. */'.PHP_EOL.'  /* thumbs inside cards */',
@@ -146,6 +147,66 @@ class FrontendPageController extends Controller
         return preg_replace(
             '~https?:\\\\/\\\\/(?:127\.0\.0\.1|localhost)(?::\d+)?~i',
             $escapedRoot,
+            $html
+        ) ?? $html;
+    }
+
+    private function syncActiveNavMenu(string $html): string
+    {
+        $route = request()->route()?->getName();
+        $routeTargets = [
+            'home' => '',
+            'frontend.about' => 'about.php',
+            'frontend.partners' => 'channel-partners.php',
+            'frontend.services' => 'services.php',
+            'frontend.process-and-guidance' => 'process-and-guidance.php',
+            'frontend.how' => 'how-we-work.php',
+            'frontend.packages' => 'packages.php',
+            'frontend.contact' => 'contact.php',
+        ];
+        $activeTarget = $routeTargets[$route] ?? null;
+        $basePath = trim((string) parse_url(url('/'), PHP_URL_PATH), '/');
+
+        return preg_replace_callback(
+            '/<header\b[^>]*>.*?<\/header>/is',
+            static function (array $headerMatch) use ($activeTarget, $basePath): string {
+                return preg_replace_callback(
+                    '/<li\b([^>]*)>\s*<a\b([^>]*)>(.*?)<\/a>\s*<\/li>/is',
+                    static function (array $itemMatch) use ($activeTarget, $basePath): string {
+                        $liAttrs = $itemMatch[1];
+                        $aAttrs = $itemMatch[2];
+                        $label = $itemMatch[3];
+
+                        if (! str_contains($liAttrs, 'menu-item') && ! str_contains($aAttrs, 'menu-link')) {
+                            return $itemMatch[0];
+                        }
+
+                        $liAttrs = preg_replace('/\b(?:current-menu-item|page_item|current_page_item)\b\s*/i', '', $liAttrs) ?? $liAttrs;
+                        $aAttrs = preg_replace('/\s+aria-current=["\']page["\']/i', '', $aAttrs) ?? $aAttrs;
+                        $aAttrs = preg_replace('/\belementor-item-active\b\s*/i', '', $aAttrs) ?? $aAttrs;
+
+                        $isActive = false;
+                        if ($activeTarget !== null && preg_match('/\bhref=["\']([^"\']+)["\']/i', $aAttrs, $hrefMatch)) {
+                            $path = trim((string) parse_url($hrefMatch[1], PHP_URL_PATH), '/');
+                            if ($basePath !== '' && str_starts_with($path, $basePath)) {
+                                $path = trim(substr($path, strlen($basePath)), '/');
+                            }
+                            $isActive = $activeTarget === ''
+                                ? ($path === '')
+                                : ($path === $activeTarget);
+                        }
+
+                        if ($isActive) {
+                            $liAttrs = preg_replace('/\bclass=(["\'])/i', 'class=$1current-menu-item page_item current_page_item ', $liAttrs, 1) ?? $liAttrs;
+                            $aAttrs = preg_replace('/\bclass=(["\'])/i', 'class=$1elementor-item-active ', $aAttrs, 1) ?? $aAttrs;
+                            $aAttrs .= ' aria-current="page"';
+                        }
+
+                        return '<li'.$liAttrs.'><a'.$aAttrs.'>'.$label.'</a></li>';
+                    },
+                    $headerMatch[0]
+                ) ?? $headerMatch[0];
+            },
             $html
         ) ?? $html;
     }

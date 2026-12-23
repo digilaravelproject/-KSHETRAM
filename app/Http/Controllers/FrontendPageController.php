@@ -69,15 +69,16 @@ class FrontendPageController extends Controller
             ) ?? $html;
         }
         $html = $this->syncActiveNavMenu($html);
-        if (str_contains($html, 'elementor-606') && ! str_contains($html, 'kr-about-cta-row')) {
+        if (str_contains($html, 'elementor-606')) {
+            $html = preg_replace('/<div\b[^>]*\bkr-about-cta-row\b[^>]*>.*?<\/div>/is', '', $html) ?? $html;
             $ctaRow = '<div class="kr-about-cta-row">'
-                .'<a class="kr-about-cta-btn" href="#partner-projects">Explore Opportunities</a>'
-                .'<a class="kr-about-cta-btn" href="#partners">Explore Partners</a>'
-                .'<a class="kr-about-cta-btn" href="#packages">View Packages</a>'
-                .'<a class="kr-about-cta-btn" href="#request-a-call">Request a Call</a>'
+                .'<a class="kr-about-cta-btn" href="'.url('explore-opportunities.php').'">Explore Opportunities</a>'
+                .'<a class="kr-about-cta-btn" href="'.url('channel-partners.php').'">Explore Partners</a>'
+                .'<a class="kr-about-cta-btn" href="'.url('packages.php').'">View Packages</a>'
+                .'<a class="kr-about-cta-btn" href="'.url('contact.php').'">Request a Call</a>'
                 .'</div>';
             $html = preg_replace(
-                '/(<div\b[^>]*\belementor-element-7766fe8d\b[^>]*>\s*<\/div>\s*<\/div>\s*<\/div>)(\s*<\/div>\s*<\/div>)/is',
+                '/(<div\b[^>]*\belementor-element-7f96b09b\b[^>]*>.*?<\/div>\s*<\/div>\s*<\/div>)(\s*<\/div>)/is',
                 '$1'.$ctaRow.'$2',
                 $html,
                 1

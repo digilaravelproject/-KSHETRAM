@@ -15,6 +15,7 @@ class PageSeeder extends Seeder
             ['channel-partners', 'Channel Partners', 'channel-partners.php', 'frontend.channel-partners', 'frontend'],
             ['services', 'Our Services', 'services.php', 'frontend.services', 'frontend'],
             ['process-and-guidance', 'Process & Guidance', 'process-and-guidance.php', 'frontend.process-and-guidance', 'frontend'],
+            ['explore-opportunities', 'Explore Opportunities', 'explore-opportunities.php', 'frontend.explore-opportunities', 'frontend'],
             ['how-we-work', 'How We Work', 'how-we-work.php', 'frontend.how-we-work', 'frontend'],
             ['packages', 'Packages', 'packages.php', 'frontend.packages', 'frontend'],
             ['contact', 'Contact Us', 'contact.php', 'frontend.contact', 'frontend'],

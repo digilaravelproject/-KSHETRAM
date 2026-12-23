@@ -442,6 +442,12 @@ $page = [
 					<p class="elementor-heading-title elementor-size-default"><a href="<?= url('about.php') ?>" style="color:#462D05">About the office</a></p>				</div>
 				</div>
 				</div>
+		<div class="kr-about-cta-row">
+			<a class="kr-about-cta-btn" href="<?= url('explore-opportunities.php') ?>">Explore Opportunities</a>
+			<a class="kr-about-cta-btn" href="<?= url('channel-partners.php') ?>">Explore Partners</a>
+			<a class="kr-about-cta-btn" href="<?= url('packages.php') ?>">View Packages</a>
+			<a class="kr-about-cta-btn" href="<?= url('contact.php') ?>">Request a Call</a>
+		</div>
 				</div>
 		<div class="elementor-element elementor-element-22d9d00c e-con-full e-flex e-con e-child" data-id="22d9d00c" data-element_type="container" data-e-type="container">
 		<div class="elementor-element elementor-element-25f513c3 e-con-full animated-slow e-flex elementor-invisible e-con e-child" data-id="25f513c3" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;animation&quot;:&quot;fadeIn&quot;}">
@@ -456,12 +462,6 @@ $page = [
 				</div>
 				</div>
 				</div>
-		<div class="kr-about-cta-row">
-			<a class="kr-about-cta-btn" href="#partner-projects">Explore Opportunities</a>
-			<a class="kr-about-cta-btn" href="#partners">Explore Partners</a>
-			<a class="kr-about-cta-btn" href="#packages">View Packages</a>
-			<a class="kr-about-cta-btn" href="#request-a-call">Request a Call</a>
-		</div>
 					</div>
 				</div>
 				<?php kr_render_offer(); ?>

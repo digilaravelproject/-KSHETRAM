@@ -7,7 +7,7 @@
 @php($editing=$project->exists)
 <div class="heading"><span class="eyebrow">Property catalog</span><h1 class="page-title">{{ $editing?'Edit '.$project->name:'Add a new project' }}</h1><p class="subtitle">Update the public project page using clear fields. Photos appear immediately after saving.</p></div>
 <form method="POST" enctype="multipart/form-data" action="{{ $editing?route('admin.catalog.projects.update',$project):route('admin.catalog.projects.store') }}">@csrf @if($editing)@method('PUT')@endif
-<section class="panel"><div class="panel-head"><h2>Project details</h2><label class="check"><input type="checkbox" name="active" value="1" @checked(old('active',$project->active ?? true))> Visible on website</label></div><div class="panel-body"><div class="form-grid">
+<section class="panel"><div class="panel-head"><h2>Project details</h2></div><div class="panel-body"><div class="form-grid">
 <div class="field"><label>Partner</label><select name="builder_id" required>@foreach($builders as $builder)<option value="{{ $builder->id }}" @selected(old('builder_id',$project->builder_id)==$builder->id)>{{ $builder->name }}</option>@endforeach</select></div>
 <div class="field"><label>Project name</label><input name="name" value="{{ old('name',$project->name) }}" required></div>
 <div class="field"><label>Status</label><select name="status" required>@foreach(['New Launch','Under Construction','Ready to Move'] as $status)<option @selected(old('status',$project->status)===$status)>{{ $status }}</option>@endforeach</select></div>

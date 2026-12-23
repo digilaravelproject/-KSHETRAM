@@ -58,7 +58,7 @@ class CatalogController extends Controller
     {
         $data = $this->validateBuilder($request, true);
         $data['slug'] = $this->uniqueBuilderSlug($data['name']);
-        $data['active'] = $request->boolean('active');
+        $data['active'] = true;
         $data['logo_path'] = $this->storeImage($request->file('logo'), 'partner');
         $builder = Builder::create($data);
         $page = Page::create([
@@ -78,7 +78,7 @@ class CatalogController extends Controller
         $validated = $this->validateBuilder($request);
 
         $data = collect($validated)->except('logo')->all();
-        $data['active'] = $request->boolean('active');
+        $data['active'] = $builder->active;
         if ($request->hasFile('logo')) {
             $data['logo_path'] = $this->storeImage($request->file('logo'), 'partner');
         }
@@ -121,6 +121,13 @@ class CatalogController extends Controller
         return redirect()->route('admin.catalog.index')->with('status', 'Partner and all of its projects were deleted.');
     }
 
+    public function toggleBuilder(Request $request, Builder $builder): RedirectResponse
+    {
+        $builder->update(['active' => $request->boolean('active')]);
+
+        return back()->with('status', $builder->name.' is now '.($builder->active ? 'active.' : 'inactive.'));
+    }
+
     public function createProject(): View
     {
         return view('admin.catalog.project-edit', [
@@ -133,7 +140,7 @@ class CatalogController extends Controller
     {
         $data = $this->validateProject($request);
         $data['slug'] = $this->uniqueSlug($data['name']);
-        $data['active'] = $request->boolean('active');
+        $data['active'] = true;
         $data['hero_image'] = $this->storeImage($request->file('hero'), 'project');
         $data['gallery_images'] = $this->storeGallery($request);
         $project = Project::create($data);
@@ -157,7 +164,7 @@ class CatalogController extends Controller
     public function updateProject(Request $request, Project $project): RedirectResponse
     {
         $data = $this->validateProject($request, false);
-        $data['active'] = $request->boolean('active');
+        $data['active'] = $project->active;
         if ($request->hasFile('hero')) {
             $data['hero_image'] = $this->storeImage($request->file('hero'), 'project');
         }
@@ -184,6 +191,13 @@ class CatalogController extends Controller
         $this->deleteCatalogAssets($assets);
 
         return redirect()->route('admin.catalog.index')->with('status', 'Project deleted successfully.');
+    }
+
+    public function toggleProject(Request $request, Project $project): RedirectResponse
+    {
+        $project->update(['active' => $request->boolean('active')]);
+
+        return back()->with('status', $project->name.' is now '.($project->active ? 'active.' : 'inactive.'));
     }
 
     private function validateProject(Request $request, bool $heroRequired = true): array

@@ -63,11 +63,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('catalog/partners', [AdminCatalogController::class, 'storeBuilder'])->name('catalog.builders.store');
         Route::get('catalog/builders/{builder}/edit', [AdminCatalogController::class, 'editBuilder'])->name('catalog.builders.edit');
         Route::put('catalog/builders/{builder}', [AdminCatalogController::class, 'updateBuilder'])->name('catalog.builders.update');
+        Route::patch('catalog/partners/{builder}/status', [AdminCatalogController::class, 'toggleBuilder'])->name('catalog.builders.status');
         Route::delete('catalog/partners/{builder}', [AdminCatalogController::class, 'destroyBuilder'])->name('catalog.builders.destroy');
         Route::get('catalog/projects/create', [AdminCatalogController::class, 'createProject'])->name('catalog.projects.create');
         Route::post('catalog/projects', [AdminCatalogController::class, 'storeProject'])->name('catalog.projects.store');
         Route::get('catalog/projects/{project}/edit', [AdminCatalogController::class, 'editProject'])->name('catalog.projects.edit');
         Route::put('catalog/projects/{project}', [AdminCatalogController::class, 'updateProject'])->name('catalog.projects.update');
+        Route::patch('catalog/projects/{project}/status', [AdminCatalogController::class, 'toggleProject'])->name('catalog.projects.status');
         Route::delete('catalog/projects/{project}', [AdminCatalogController::class, 'destroyProject'])->name('catalog.projects.destroy');
         Route::get('call-requests', [AdminCallRequestController::class, 'index'])->name('call-requests.index');
         Route::get('project-enquiries', [AdminProjectEnquiryController::class, 'index'])->name('project-enquiries.index');

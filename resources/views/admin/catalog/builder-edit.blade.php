@@ -10,7 +10,7 @@
 <form method="POST" enctype="multipart/form-data" action="{{ $editing?route('admin.catalog.builders.update',$builder):route('admin.catalog.builders.store') }}">
 @csrf @if($editing)@method('PUT')@endif
 <section class="panel">
-    <div class="panel-head"><h2>Profile content</h2><label class="check"><input type="checkbox" name="active" value="1" @checked(old('active',$builder->active ?? true))> Visible on website</label></div>
+    <div class="panel-head"><h2>Profile content</h2></div>
     <div class="panel-body"><div class="form-grid">
         <div class="field"><label>Partner name</label><input name="name" value="{{ old('name',$builder->name) }}" required>@error('name')<span class="error">{{ $message }}</span>@enderror</div>
         <div class="field"><label>Current active projects</label><input value="{{ $editing ? $builder->projects_count : 0 }} (automatic)" disabled></div>

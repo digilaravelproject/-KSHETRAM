@@ -37,7 +37,7 @@ class SiteIntegrationTest extends TestCase
         $this->assertFileExists(public_path('assets/css/site.css'));
         $this->get('/')
             ->assertOk()
-            ->assertSee('assets/css/site.css?v=9', false)
+            ->assertSee('assets/css/site.css?v=10', false)
             ->assertSee('assets/js/site.js?v=2', false)
             ->assertSee('/builders/elegant-lotus-court', false)
             ->assertDontSee('partner logo → featured projects', false)
@@ -197,6 +197,9 @@ class SiteIntegrationTest extends TestCase
         $this->get('/builders/aurum-estates')
             ->assertOk()
             ->assertSee('Projects by')
+            ->assertSee('Channel Partners')
+            ->assertDontSee('Active projects')
+            ->assertDontSee('Why Choose')
             ->assertSee('/projects/aurum-veranda', false);
         $project = Project::where('slug', 'aurum-veranda')->firstOrFail();
         $this->get('/projects/aurum-veranda')
@@ -233,8 +236,28 @@ class SiteIntegrationTest extends TestCase
         $this->actingAs($admin, 'admin')
             ->get(route('admin.catalog.projects.edit', $project))
             ->assertOk()
+            ->assertDontSee('Visible on website')
             ->assertSee('Key highlights')
             ->assertSee('Add more gallery photos');
+
+        $this->actingAs($admin, 'admin')
+            ->patch(route('admin.catalog.projects.status', $project), ['active' => 0])
+            ->assertRedirect();
+        $this->assertFalse($project->fresh()->active);
+        $this->actingAs($admin, 'admin')
+            ->patch(route('admin.catalog.projects.status', $project), ['active' => 1])
+            ->assertRedirect();
+        $this->assertTrue($project->fresh()->active);
+
+        $partner = Builder::where('slug', 'aurum-estates')->firstOrFail();
+        $this->actingAs($admin, 'admin')
+            ->patch(route('admin.catalog.builders.status', $partner), ['active' => 0])
+            ->assertRedirect();
+        $this->assertFalse($partner->fresh()->active);
+        $this->actingAs($admin, 'admin')
+            ->patch(route('admin.catalog.builders.status', $partner), ['active' => 1])
+            ->assertRedirect();
+        $this->assertTrue($partner->fresh()->active);
 
         $this->seed(ProjectEnquirySeeder::class);
         $this->assertDatabaseCount('project_enquiries', 21);

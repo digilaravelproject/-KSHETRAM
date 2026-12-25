@@ -43,7 +43,7 @@ class PageController extends Controller
             $html = app(FrontendPageController::class)->defaultView($page)->render();
         }
 
-        $html = app(FrontendPageController::class)->refreshAssetVersions($html);
+        $html = app(FrontendPageController::class)->refreshAssetVersions($html, true);
 
         return response($html)->header('Content-Type', 'text/html; charset=UTF-8');
     }

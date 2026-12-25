@@ -10,6 +10,7 @@
 <?php endif; ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" id="kshetram-gf-quicksand-css" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" media="all">
 <?php foreach ($page['styles'] as [$kind, $href, $id]): ?>
 <link rel="stylesheet" id="<?= e($id) ?>" href="<?= $kind === 'local' ? e(url($href)) : e($href) ?>" media="all">
 <?php endforeach; ?>

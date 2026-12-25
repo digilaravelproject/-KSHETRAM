@@ -45,12 +45,16 @@ $steps = [
 $steps = array_values(array_filter($steps, function ($r) { return $r['status'] === 'enabled' && trim($r['heading']) !== ''; }));
 usort($steps, function ($a, $b) { return $a['priority'] - $b['priority']; });
 
+if (!function_exists('hww_e')) {
 function hww_e($s) { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); }
+}
+if (!function_exists('hww_srcset')) {
 function hww_srcset($r) {
     $i = pathinfo($r['image']); $base = $i['dirname'] . '/' . $i['filename'];
     $o = [url($r['image']) . ' ' . $r['w'] . 'w'];
     foreach ($r['sets'] as $suffix => $w) { $o[] = url($base . '-' . $suffix . '.' . $i['extension']) . ' ' . $w . 'w'; }
     return implode(', ', $o);
+}
 }
 
 ?>
@@ -81,7 +85,7 @@ function hww_srcset($r) {
 .elementor .hww-section.e-con{--content-width:1350px;--container-max-width:1350px;--padding-top:20px;--padding-bottom:120px;--padding-left:40px;--padding-right:40px;background:#F5F0E6;width:100%}
 .elementor .hww-section.e-con > .e-con-inner{width:100%;max-width:1350px;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0}
 .elementor .hww-index.e-con{--display:flex;display:flex !important;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:12px;width:100%;margin:0 auto 70px}
-.hww-pill .elementor-button{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#2E1D03;border:1px solid #E1D3B8;border-radius:999px;padding:11px 22px 11px 12px;font-family:'Albert Sans',sans-serif;font-size:14px;font-weight:600;letter-spacing:.01em;transition:all .3s}
+.hww-pill .elementor-button{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#2E1D03;border:1px solid #E1D3B8;border-radius:0;padding:11px 22px 11px 12px;font-family:'Albert Sans',sans-serif;font-size:14px;font-weight:600;letter-spacing:.01em;transition:all .3s}
 .hww-pill .elementor-button b{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:50%;background:#D4A857;color:#2E1D03;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:16px}
 .hww-pill .elementor-button:hover{background:#462D05;border-color:#462D05;color:#fff}
 .elementor .hww-timeline.e-con{--display:flex;display:flex !important;flex-direction:column;gap:84px;position:relative;width:100%;max-width:1350px;margin:0 auto}
@@ -459,12 +463,12 @@ function hww_srcset($r) {
 			<div class="select-caret-down-wrapper">
 				<svg aria-hidden="true" class="e-font-icon-svg e-eicon-caret-down" viewbox="0 0 571.4 571.4" xmlns="http://www.w3.org/2000/svg"><path d="M571 393Q571 407 561 418L311 668Q300 679 286 679T261 668L11 418Q0 407 0 393T11 368 36 357H536Q550 357 561 368T571 393Z"></path></svg>			</div>
 			<select name="form_fields[interest]" id="form-field-interest" class="elementor-field-textual elementor-size-sm" required="required">
-									<option value="Property">Property</option>
-									<option value="Project">Project</option>
-									<option value="Channel Partnership">Channel Partnership</option>
-									<option value="Services">Services</option>
-									<option value="Package">Package</option>
-									<option value="General">General</option>
+									<option value="Residential Properties">Residential Properties</option>
+									<option value="Commercial Properties">Commercial Properties</option>
+									<option value="Land &amp; Plots">Land &amp; Plots</option>
+									<option value="Projects &amp; New Launches">Projects &amp; New Launches</option>
+									<option value="Investment Opportunities">Investment Opportunities</option>
+									<option value="Packages">Packages</option>
 							</select>
 		</div>
 						</div>

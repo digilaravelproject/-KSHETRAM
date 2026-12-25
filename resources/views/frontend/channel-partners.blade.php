@@ -313,7 +313,7 @@ if (!function_exists('cp_profile_url')) {
 		<div class="elementor-element elementor-element-5386249c e-con-full e-flex e-con e-child" data-id="5386249c" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
 				<div class="elementor-element elementor-element-5b649ca4 elementor-widget elementor-widget-image" data-id="5b649ca4" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
 				<div class="elementor-widget-container">
-																<a href="<?= htmlspecialchars($cp_profile) ?>" aria-label="<?= $cp_name ?> – View Profile &amp; Projects">
+																<a href="<?= htmlspecialchars($cp_profile) ?>" aria-label="<?= $cp_name ?> – View Projects">
 							<img loading="lazy" decoding="async" width="1600" height="533" src="<?= url($cp['logo']) ?>" class="attachment-full size-full" alt="<?= $cp_name ?>" srcset="<?= cp_srcset($cp['logo']) ?>" sizes="(max-width: 1600px) 100vw, 1600px">								</a>
 															</div>
 				</div>
@@ -336,7 +336,7 @@ if (!function_exists('cp_profile_url')) {
 									<div class="elementor-button-wrapper">
 					<a class="elementor-button elementor-button-link elementor-size-sm" href="<?= htmlspecialchars($cp_profile) ?>">
 						<span class="elementor-button-content-wrapper">
-									<span class="elementor-button-text">View Profile &amp; Projects</span>
+									<span class="elementor-button-text">View Projects</span>
 					</span>
 					</a>
 				</div>

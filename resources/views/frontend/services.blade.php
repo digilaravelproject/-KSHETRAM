@@ -48,16 +48,22 @@ $services = [
 $services = array_values(array_filter($services, function ($s) { return $s['status'] === 'enabled'; }));
 usort($services, function ($x, $y) { return $x['priority'] - $y['priority']; });
 
+if (!function_exists('svc_e')) {
 function svc_e($s) { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); }
+}
+if (!function_exists('svc_roman')) {
 function svc_roman($n) {
     $m = ['M' => 1000, 'CM' => 900, 'D' => 500, 'CD' => 400, 'C' => 100, 'XC' => 90, 'L' => 50, 'XL' => 40, 'X' => 10, 'IX' => 9, 'V' => 5, 'IV' => 4, 'I' => 1];
     $r = ''; foreach ($m as $k => $v) { while ($n >= $v) { $r .= $k; $n -= $v; } } return $r;
 }
+}
+if (!function_exists('svc_srcset')) {
 function svc_srcset($s) {
     $i = pathinfo($s['image']); $base = $i['dirname'] . '/' . $i['filename'];
     $o = [url($s['image']) . ' ' . $s['w'] . 'w'];
     foreach ($s['sets'] as $suffix => $w) { $o[] = url($base . '-' . $suffix . '.' . $i['extension']) . ' ' . $w . 'w'; }
     return implode(', ', $o);
+}
 }
 $svc_check = '<svg aria-hidden="true" class="e-font-icon-svg e-fas-check" viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"></path></svg>';
 $svc_arrow = '<svg aria-hidden="true" class="e-font-icon-svg e-fas-arrow-right" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"></path></svg>';
@@ -109,7 +115,7 @@ $svc_arrow = '<svg aria-hidden="true" class="e-font-icon-svg e-fas-arrow-right" 
 .svc-list .elementor-icon-list-icon svg{width:11px;height:11px;fill:#2E1D03}
 .svc-list .elementor-icon-list-text{font-family:'Albert Sans',sans-serif;font-size:15px;color:#2E1D03;font-weight:500}
 .svc-foot.e-con{--display:flex;display:flex !important;margin-top:auto;padding:22px 0 0;border-top:1px solid #EFE4CF;flex-direction:row;align-items:center}
-.svc-btn .elementor-button{display:inline-flex;align-items:center;gap:10px;background:#462D05;color:#fff;font-family:'Albert Sans',sans-serif;font-size:14px;font-weight:600;letter-spacing:.04em;padding:14px 26px;border-radius:999px;transition:background .3s,color .3s,gap .3s}
+.svc-btn .elementor-button{display:inline-flex;align-items:center;gap:10px;background:#462D05;color:#fff;font-family:'Albert Sans',sans-serif;font-size:14px;font-weight:600;letter-spacing:.04em;padding:14px 26px;border-radius:0;transition:background .3s,color .3s,gap .3s}
 .svc-btn .elementor-button:hover{background:#D4A857;color:#2E1D03;gap:16px}
 .svc-btn .elementor-button svg{width:13px;height:13px;fill:currentColor}
 @media (max-width:1024px){.elementor .svc-grid-section.e-con{--padding-left:28px;--padding-right:28px}.elementor .svc-grid.e-con{gap:26px}.svc-title .elementor-heading-title{font-size:34px}.svc-body.e-con{padding:26px 26px 28px}}
@@ -463,12 +469,12 @@ $svc_arrow = '<svg aria-hidden="true" class="e-font-icon-svg e-fas-arrow-right" 
 			<div class="select-caret-down-wrapper">
 				<svg aria-hidden="true" class="e-font-icon-svg e-eicon-caret-down" viewbox="0 0 571.4 571.4" xmlns="http://www.w3.org/2000/svg"><path d="M571 393Q571 407 561 418L311 668Q300 679 286 679T261 668L11 418Q0 407 0 393T11 368 36 357H536Q550 357 561 368T571 393Z"></path></svg>			</div>
 			<select name="form_fields[interest]" id="form-field-interest" class="elementor-field-textual elementor-size-sm" required="required">
-									<option value="Property">Property</option>
-									<option value="Project">Project</option>
-									<option value="Channel Partnership">Channel Partnership</option>
-									<option value="Services">Services</option>
-									<option value="Package">Package</option>
-									<option value="General">General</option>
+									<option value="Residential Properties">Residential Properties</option>
+									<option value="Commercial Properties">Commercial Properties</option>
+									<option value="Land &amp; Plots">Land &amp; Plots</option>
+									<option value="Projects &amp; New Launches">Projects &amp; New Launches</option>
+									<option value="Investment Opportunities">Investment Opportunities</option>
+									<option value="Packages">Packages</option>
 							</select>
 		</div>
 						</div>

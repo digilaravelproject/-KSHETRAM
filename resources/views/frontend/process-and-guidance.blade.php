@@ -739,12 +739,12 @@ if (! function_exists('svc_e')) {
                                                                         <svg aria-hidden="true" class="e-font-icon-svg e-eicon-caret-down" viewbox="0 0 571.4 571.4" xmlns="http://www.w3.org/2000/svg"><path d="M571 393Q571 407 561 418L311 668Q300 679 286 679T261 668L11 418Q0 407 0 393T11 368 36 357H536Q550 357 561 368T571 393Z"></path></svg>
                                                                     </div>
                                                                     <select name="form_fields[interest]" id="form-field-interest" class="elementor-field-textual elementor-size-sm" required="required">
-                                                                        <option value="Property">Property</option>
-                                                                        <option value="Project">Project</option>
-                                                                        <option value="Channel Partnership">Channel Partnership</option>
-                                                                        <option value="Services">Services</option>
-                                                                        <option value="Package">Package</option>
-                                                                        <option value="General">General</option>
+                                                                        <option value="Residential Properties">Residential Properties</option>
+                                                                        <option value="Commercial Properties">Commercial Properties</option>
+                                                                        <option value="Land &amp; Plots">Land &amp; Plots</option>
+                                                                        <option value="Projects &amp; New Launches">Projects &amp; New Launches</option>
+                                                                        <option value="Investment Opportunities">Investment Opportunities</option>
+                                                                        <option value="Packages">Packages</option>
                                                                     </select>
                                                                 </div>
                                                             </div>

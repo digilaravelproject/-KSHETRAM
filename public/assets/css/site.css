@@ -20,30 +20,30 @@ img,video,iframe{max-width:100%}
   box-sizing:border-box!important;
   padding-inline:clamp(20px,3vw,58px)
 }
+/* Remove Request a Call button from navbar */
+.elementor-309 .elementor-element.elementor-element-7a995990{display:none!important}
 @media(min-width:1025px){
-  .elementor-309 .elementor-element.elementor-element-35555703>.e-con-inner{display:grid!important;grid-template-columns:minmax(240px,295px) minmax(0,1fr) 230px!important;min-height:110px!important;padding:16px clamp(26px,3.5vw,64px)!important;gap:20px!important;align-items:center!important}
-  .elementor-309 .elementor-element.elementor-element-6aa09c8d{width:100%!important;min-width:0!important;flex-wrap:nowrap!important;align-items:center!important;gap:12px!important}
-  .elementor-309 .elementor-element.elementor-element-4353b70b{width:58px!important;flex:0 0 58px!important;position:relative!important}
-  .elementor-309 .elementor-element.elementor-element-4353b70b img{width:58px!important;height:58px!important;object-fit:contain!important}
-  .elementor-309 .elementor-element.elementor-element-3bd94392 .elementor-heading-title{font-size:18px!important;font-weight:600!important;line-height:18px!important;letter-spacing:4.5px!important;white-space:nowrap!important}
-  .elementor-309 .elementor-element.elementor-element-7154895b .elementor-heading-title{font-size:13px!important;font-weight:700!important;line-height:13px!important;letter-spacing:7.5px!important}
+  .elementor-309 .elementor-element.elementor-element-35555703>.e-con-inner{display:grid!important;grid-template-columns:minmax(275px,340px) minmax(0,1fr)!important;min-height:110px!important;padding:16px clamp(26px,3.5vw,64px)!important;gap:24px!important;align-items:center!important}
+  .elementor-309 .elementor-element.elementor-element-6aa09c8d{width:100%!important;min-width:0!important;flex-wrap:nowrap!important;align-items:center!important;gap:14px!important}
+  .elementor-309 .elementor-element.elementor-element-4353b70b{width:74px!important;flex:0 0 74px!important;position:relative!important}
+  .elementor-309 .elementor-element.elementor-element-4353b70b img{width:74px!important;height:74px!important;object-fit:contain!important}
+  .elementor-309 .elementor-element.elementor-element-3bd94392 .elementor-heading-title{font-family:"Quicksand","Albert Sans",sans-serif!important;font-size:21px!important;font-weight:500!important;line-height:22px!important;letter-spacing:4.5px!important;color:#2E1D03!important;white-space:nowrap!important}
+  .elementor-309 .elementor-element.elementor-element-7154895b .elementor-heading-title{font-family:"Quicksand","Albert Sans",sans-serif!important;font-size:12.5px!important;font-weight:600!important;line-height:14px!important;letter-spacing:7.5px!important;color:#C48B28!important}
   .elementor-309 .elementor-element.elementor-element-5c794e8c{width:auto!important;flex:1 1 auto!important;min-width:0!important}
   .elementor-309 .elementor-element.elementor-element-79c3de8d{width:100%!important;min-width:0!important}
   .elementor-309 .elementor-element.elementor-element-6aeb20b5,.elementor-309 .elementor-nav-menu--main{width:100%!important}
-  .elementor-309 .elementor-nav-menu--main .elementor-nav-menu{display:flex!important;flex-flow:row nowrap!important;justify-content:space-between!important;align-items:center!important;width:100%!important;gap:clamp(4px,.55vw,10px)!important}
+  .elementor-309 .elementor-nav-menu--main .elementor-nav-menu{display:flex!important;flex-flow:row nowrap!important;justify-content:flex-end!important;align-items:center!important;width:100%!important;gap:clamp(10px,1.5vw,26px)!important}
   .elementor-309 .elementor-nav-menu--main .menu-item{flex:0 0 auto!important;white-space:nowrap!important}
   .elementor-309 .elementor-nav-menu--main .elementor-item{padding:15px 0!important;white-space:nowrap!important;font-size:16px!important}
-  .elementor-309 .elementor-element.elementor-element-7a995990{width:100%!important;min-width:0!important;justify-content:flex-end!important}
-  .elementor-309 .elementor-element.elementor-element-7a995990 .elementor-button{width:100%!important;min-width:0!important;min-height:68px!important;display:flex!important;align-items:center!important;justify-content:center!important}
 }
 @media(min-width:1025px) and (max-width:1499px){
-  .elementor-309 .elementor-element.elementor-element-35555703>.e-con-inner{grid-template-columns:235px minmax(0,1fr) 180px!important;padding-inline:24px!important;gap:12px!important}
-  .elementor-309 .elementor-element.elementor-element-4353b70b{width:48px!important;flex-basis:48px!important}
-  .elementor-309 .elementor-element.elementor-element-4353b70b img{width:48px!important;height:48px!important}
-  .elementor-309 .elementor-element.elementor-element-3bd94392 .elementor-heading-title{font-size:16px!important;font-weight:600!important;letter-spacing:3.8px!important}
-  .elementor-309 .elementor-element.elementor-element-7154895b .elementor-heading-title{font-size:11.5px!important;font-weight:700!important;letter-spacing:6.5px!important}
+  .elementor-309 .elementor-element.elementor-element-35555703>.e-con-inner{grid-template-columns:255px minmax(0,1fr)!important;padding-inline:24px!important;gap:16px!important}
+  .elementor-309 .elementor-element.elementor-element-4353b70b{width:62px!important;flex-basis:62px!important}
+  .elementor-309 .elementor-element.elementor-element-4353b70b img{width:62px!important;height:62px!important}
+  .elementor-309 .elementor-element.elementor-element-3bd94392 .elementor-heading-title{font-size:18px!important;font-weight:500!important;letter-spacing:3.8px!important}
+  .elementor-309 .elementor-element.elementor-element-7154895b .elementor-heading-title{font-size:11px!important;font-weight:600!important;letter-spacing:6.5px!important}
   .elementor-309 .elementor-nav-menu--main .elementor-item{font-size:14px!important}
-  .elementor-309 .elementor-nav-menu--main .elementor-nav-menu{gap:4px!important}
+  .elementor-309 .elementor-nav-menu--main .elementor-nav-menu{gap:clamp(6px,1vw,14px)!important}
 }
 
 /* Keep the homepage hero image stable in saved CMS documents and editor previews. */
@@ -77,15 +77,15 @@ img,video,iframe{max-width:100%}
   .elementor-location-header .elementor-element-7a0ba4a>.e-con-inner{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;width:100%!important;max-width:none!important;padding:14px 18px!important;gap:12px!important}
   .elementor-location-header .elementor-element-f631416{display:flex!important;flex:1 1 auto!important;width:auto!important;min-width:0!important}
   .elementor-location-header .elementor-element-4d42e18{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;width:auto!important;gap:12px!important}
-  .elementor-location-header .elementor-element-524d8d9{flex:0 0 44px!important;width:44px!important;position:relative!important}
-  .elementor-location-header .elementor-element-524d8d9 img{display:block!important;width:44px!important;height:44px!important;object-fit:contain!important}
+  .elementor-location-header .elementor-element-524d8d9{flex:0 0 52px!important;width:52px!important;position:relative!important}
+  .elementor-location-header .elementor-element-524d8d9 img{display:block!important;width:52px!important;height:52px!important;object-fit:contain!important}
   .elementor-location-header .elementor-element-c437044{display:flex!important;flex-flow:column nowrap!important;justify-content:center!important;width:auto!important;gap:3px!important}
   .elementor-location-header .elementor-element-c437044 .elementor-heading-title{white-space:nowrap!important;overflow-wrap:normal!important;margin:0!important}
-  .elementor-location-header .elementor-element-3de7875 .elementor-heading-title{font-size:16px!important;font-weight:600!important;line-height:17px!important;letter-spacing:4px!important}
-  .elementor-location-header .elementor-element-dbfc10a .elementor-heading-title{font-size:9.5px!important;font-weight:700!important;line-height:11px!important;letter-spacing:6.5px!important}
+  .elementor-location-header .elementor-element-3de7875 .elementor-heading-title{font-family:"Quicksand","Albert Sans",sans-serif!important;font-size:17px!important;font-weight:500!important;line-height:18px!important;letter-spacing:4px!important;color:#2E1D03!important}
+  .elementor-location-header .elementor-element-dbfc10a .elementor-heading-title{font-family:"Quicksand","Albert Sans",sans-serif!important;font-size:9.5px!important;font-weight:600!important;line-height:11px!important;letter-spacing:6.5px!important;color:#C48B28!important}
   .elementor-location-header .elementor-element-330e6dc{display:flex!important;flex:0 0 48px!important;width:48px!important;align-items:flex-end!important;justify-content:center!important}
   .elementor-location-header .elementor-element-2e83bba{position:static!important;width:48px!important}
-  .elementor-location-header .elementor-menu-toggle{display:flex!important;align-items:center!important;justify-content:center!important;width:48px!important;height:48px!important;margin:0!important;border-radius:4px!important}
+  .elementor-location-header .elementor-menu-toggle{display:flex!important;align-items:center!important;justify-content:center!important;width:48px!important;height:48px!important;margin:0!important;border-radius:0!important}
   .elementor-location-header .elementor-menu-toggle svg{width:26px!important;height:26px!important}
   .elementor-location-header .elementor-nav-menu--main{display:none!important}
   .elementor-location-header .elementor-nav-menu--dropdown{display:none!important;position:absolute!important;inset:100% 0 auto 0!important;width:100%!important;max-width:none!important;transform:none!important;margin:0!important;background:#fff!important;border-top:1px solid rgba(70,45,5,.12)!important;box-shadow:0 18px 35px rgba(46,29,3,.14)!important;z-index:10000!important}
@@ -105,18 +105,18 @@ img,video,iframe{max-width:100%}
   .elementor-606 .elementor-element.elementor-element-6fe4636d{width:100%!important;max-width:100%!important}
   .elementor-606 .elementor-element.elementor-element-4a145aa4{display:grid!important;grid-template-columns:1fr!important;width:100%!important;gap:12px!important}
   .elementor-606 .elementor-element.elementor-element-29c64995::before{background-image:linear-gradient(180deg,rgba(255,250,244,.94) 0%,rgba(255,250,244,.82) 58%,rgba(255,250,244,.28) 100%)!important}
-  html body .elementor-location-header{position:relative!important;z-index:9999!important;display:block!important;width:100%!important;height:72px!important;min-height:72px!important;max-height:72px!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important}
+  html body .elementor-location-header{position:relative!important;z-index:9999!important;display:block!important;width:100%!important;height:78px!important;min-height:78px!important;max-height:78px!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important}
   html body .elementor-location-header .elementor-element-35555703,
   html body .elementor-location-header .elementor-element-35555703.elementor-sticky--active,
   html body .elementor-location-header .elementor-element-35555703.elementor-sticky--effects{display:none!important;visibility:hidden!important;position:absolute!important;inset:auto!important;width:0!important;height:0!important;min-height:0!important;max-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
-  html body .elementor-location-header .elementor-element-7a0ba4a{--min-height:72px!important;--container-widget-height:auto!important;--flex-wrap-mobile:nowrap!important;display:flex!important;position:relative!important;inset:auto!important;width:100%!important;height:72px!important;min-height:72px!important;max-height:72px!important;margin:0!important;padding:0!important;transform:none!important;overflow:visible!important;background:#fff!important}
-  html body .elementor-location-header .elementor-element-7a0ba4a>.e-con-inner{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;width:100%!important;height:72px!important;min-height:72px!important;max-height:72px!important;max-width:none!important;margin:0!important;padding:10px 18px!important;gap:12px!important;overflow:visible!important}
+  html body .elementor-location-header .elementor-element-7a0ba4a{--min-height:78px!important;--container-widget-height:auto!important;--flex-wrap-mobile:nowrap!important;display:flex!important;position:relative!important;inset:auto!important;width:100%!important;height:78px!important;min-height:78px!important;max-height:78px!important;margin:0!important;padding:0!important;transform:none!important;overflow:visible!important;background:#fff!important}
+  html body .elementor-location-header .elementor-element-7a0ba4a>.e-con-inner{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;width:100%!important;height:78px!important;min-height:78px!important;max-height:78px!important;max-width:none!important;margin:0!important;padding:10px 18px!important;gap:12px!important;overflow:visible!important}
   html body .elementor-location-header .elementor-element-f631416{--container-widget-height:auto!important;--flex-wrap-mobile:nowrap!important;height:auto!important;min-height:0!important}
   html body .elementor-location-header .elementor-element-330e6dc{--container-widget-height:auto!important;--flex-wrap-mobile:nowrap!important;position:static!important;height:48px!important;min-height:0!important;align-items:center!important;overflow:visible!important}
   html body .elementor-location-header .elementor-element-2e83bba,
   html body .elementor-location-header .elementor-element-2e83bba>.elementor-widget-container{position:static!important;width:48px!important;height:48px!important;margin:0!important;overflow:visible!important}
-  html body .elementor-location-header .elementor-nav-menu--dropdown{display:none!important;position:fixed!important;inset:72px 0 auto 0!important;box-sizing:border-box!important;width:100vw!important;min-width:100vw!important;max-width:100vw!important;height:auto!important;min-height:0!important;transform:none!important;margin:0!important;padding:0!important;background:#fff!important;border-top:1px solid rgba(70,45,5,.12)!important;box-shadow:0 18px 35px rgba(46,29,3,.14)!important;z-index:10000!important;overflow-x:hidden!important}
-  html body .elementor-location-header .kshetram-menu-open .elementor-nav-menu--dropdown{display:block!important;max-height:calc(100dvh - 72px)!important;overflow-y:auto!important}
+  html body .elementor-location-header .elementor-nav-menu--dropdown{display:none!important;position:fixed!important;inset:78px 0 auto 0!important;box-sizing:border-box!important;width:100vw!important;min-width:100vw!important;max-width:100vw!important;height:auto!important;min-height:0!important;transform:none!important;margin:0!important;padding:0!important;background:#fff!important;border-top:1px solid rgba(70,45,5,.12)!important;box-shadow:0 18px 35px rgba(46,29,3,.14)!important;z-index:10000!important;overflow-x:hidden!important}
+  html body .elementor-location-header .kshetram-menu-open .elementor-nav-menu--dropdown{display:block!important;max-height:calc(100dvh - 78px)!important;overflow-y:auto!important}
   html body .elementor-location-header .elementor-nav-menu--dropdown ul{display:block!important;box-sizing:border-box!important;width:100%!important;min-width:100%!important;max-width:100%!important;margin:0!important;padding:8px 0!important;list-style:none!important}
   html body .elementor-location-header .elementor-nav-menu--dropdown li{display:block!important;box-sizing:border-box!important;width:100%!important;min-width:100%!important;max-width:100%!important;margin:0!important;padding:0!important}
   html body .elementor-location-header .elementor-nav-menu--dropdown a{display:flex!important;align-items:center!important;box-sizing:border-box!important;width:100%!important;min-width:100%!important;max-width:100%!important;min-height:52px!important;margin:0!important;padding:14px 22px!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;font:500 15px/1.3 "Albert Sans",sans-serif!important;letter-spacing:.2px!important}
@@ -131,9 +131,9 @@ img,video,iframe{max-width:100%}
   h2.elementor-heading-title{font-size:clamp(31px,10vw,42px)!important}
   .elementor-location-header .e-con-inner,.elementor-location-footer .e-con-inner{padding-inline:14px!important}
   .elementor-location-header .elementor-element-7a0ba4a>.e-con-inner{padding:12px 14px!important}
-  .elementor-location-header .elementor-element-524d8d9{flex-basis:40px!important;width:40px!important}
-  .elementor-location-header .elementor-element-524d8d9 img{width:40px!important;height:40px!important}
-  .elementor-location-header .elementor-element-3de7875 .elementor-heading-title{font-size:14px!important;letter-spacing:3.7px!important}
+  .elementor-location-header .elementor-element-524d8d9{flex-basis:46px!important;width:46px!important}
+  .elementor-location-header .elementor-element-524d8d9 img{width:46px!important;height:46px!important}
+  .elementor-location-header .elementor-element-3de7875 .elementor-heading-title{font-size:15px!important;letter-spacing:3.7px!important}
   .elementor-location-header .elementor-element-dbfc10a .elementor-heading-title{letter-spacing:5.8px!important}
 }
 
@@ -142,30 +142,107 @@ img,video,iframe{max-width:100%}
 
 /* Circled TM badge on logo corner & 3-line brand text */
 .elementor-309 .elementor-element.elementor-element-4353b70b>.elementor-widget-container,
-.elementor-309 .elementor-element.elementor-element-524d8d9>.elementor-widget-container{position:relative!important;display:inline-block!important}
-.kr-logo-tm{position:absolute;top:-5px;right:-7px;width:18px;height:18px;border-radius:50%;border:1.5px solid #A8691F;background:#FFFFFF;color:#A8691F;font-family:"Albert Sans",sans-serif;font-size:7px;font-weight:700;letter-spacing:0;line-height:1;display:inline-flex;align-items:center;justify-content:center;pointer-events:none;z-index:3;box-shadow:0 1px 4px rgba(168,105,31,.18)}
-.elementor-309 .elementor-element.elementor-element-5c794e8c{gap:4px!important}
-.kr-brand-tagline{margin:0!important;font-family:"Albert Sans",sans-serif!important;font-size:8.5px!important;font-weight:700!important;line-height:11px!important;letter-spacing:1.3px!important;color:#2E1D03!important;white-space:nowrap!important}
+.elementor-309 .elementor-element.elementor-element-524d8d9>.elementor-widget-container,
+.elementor-502 .elementor-element.elementor-element-228bb1f9>.elementor-widget-container{position:relative!important;display:inline-block!important}
+.kr-logo-tm{position:absolute;top:-3px;right:-4px;width:14px;height:14px;border-radius:50%;border:1px solid #A8691F;background:#FFFFFF;color:#A8691F;font-family:"Albert Sans",sans-serif;font-size:5.5px;font-weight:700;letter-spacing:0;line-height:1;display:inline-flex;align-items:center;justify-content:center;pointer-events:none;z-index:3;box-shadow:0 1px 3px rgba(168,105,31,.18)}
+.elementor-502 .kr-logo-tm{background:#2E1D03;border-color:#D4A857;color:#D4A857}
+.elementor-309 .elementor-element.elementor-element-5c794e8c,
+.elementor-502 .elementor-element.elementor-element-48b20796{gap:4px!important}
+.kr-brand-tagline{margin:0!important;font-family:"Quicksand","Albert Sans",sans-serif!important;font-size:8.5px!important;font-weight:600!important;line-height:11px!important;letter-spacing:1.3px!important;color:#2E1D03!important;white-space:nowrap!important}
 @media(max-width:767px){
-  .kr-logo-tm{width:15px;height:15px;font-size:6px;top:-4px;right:-5px}
+  .kr-logo-tm{width:12px;height:12px;font-size:4.5px;top:-2px;right:-3px}
   .kr-brand-tagline{font-size:7.5px!important;letter-spacing:1px!important}
 }
 
+/* Footer brand logo & content match navbar layout */
+.elementor-502 .elementor-element.elementor-element-72323825,
+.elementor-502 .elementor-element.elementor-element-edfc91f{display:none!important}
+.elementor-502 .elementor-element.elementor-element-1d218bb{flex-wrap:nowrap!important;align-items:center!important;gap:14px!important}
+.elementor-502 .elementor-element.elementor-element-228bb1f9{width:68px!important;flex:0 0 68px!important;position:relative!important}
+.elementor-502 .elementor-element.elementor-element-228bb1f9 img{width:68px!important;height:68px!important;object-fit:contain!important}
+.elementor-502 .elementor-element.elementor-element-52bec13 .elementor-heading-title{font-family:"Quicksand","Albert Sans",sans-serif!important;font-size:20px!important;font-weight:500!important;line-height:21px!important;letter-spacing:4.5px!important;color:#FFFFFF!important;white-space:nowrap!important}
+.elementor-502 .elementor-element.elementor-element-bec8223 .elementor-heading-title{font-family:"Quicksand","Albert Sans",sans-serif!important;font-size:11.5px!important;font-weight:600!important;line-height:13px!important;letter-spacing:7.5px!important;color:#D4A857!important}
+.elementor-502 .kr-brand-tagline{color:#FFFFFF!important}
+
 /* Global 50px H2 across frontend (tablet/desktop) */
 @media(min-width:768px){
-  h2,h2.elementor-heading-title,.elementor h2.elementor-heading-title{font-size:50px!important;line-height:1.12!important}
+  h2,h2.elementor-heading-title,.elementor h2.elementor-heading-title,
+  h2.svc-zig-title,h2.svc-note-title,h2.opp-zig-title,
+  .kr-offer h2,.bp-why>h2,.bp-card-content h2,.pd-hero h2,.pd-content h2,.pd-enquiry h2{
+    font-size:50px!important;
+    line-height:1.12!important;
+  }
 }
 
-/* Homepage Hero 90px H1 */
+/* Homepage Hero 75px H1 */
 @media(min-width:1025px){
   .elementor-606 .elementor-element.elementor-element-18880c31 .elementor-heading-title,
-  .elementor-606 .elementor-element.elementor-element-63445ee8 .elementor-heading-title{font-size:90px!important;line-height:1.02!important}
+  .elementor-606 .elementor-element.elementor-element-63445ee8 .elementor-heading-title{font-size:75px!important;line-height:1.04!important}
 }
 
-/* Homepage About section 4 bordered pill CTA buttons (2 per row beside image) */
-.kr-about-cta-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin-top:26px}
-.kr-about-cta-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:42px;padding:9px 14px;border:1.5px solid #A8691F;border-radius:999px;background:transparent;color:#462D05!important;font-family:"Albert Sans",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;text-decoration:none!important;transition:background-color .22s ease,color .22s ease,transform .22s ease,box-shadow .22s ease}
+/* Homepage About section: single-column paragraph layout */
+.elementor-606 .elementor-element.elementor-element-cdaed78{
+  flex-direction:column!important;
+  --flex-direction:column!important;
+  gap:16px!important;
+}
+.elementor-606 .elementor-element.elementor-element-4c1a2669,
+.elementor-606 .elementor-element.elementor-element-3d1637c6{
+  width:100%!important;
+  max-width:100%!important;
+  --container-widget-width:100%!important;
+}
+
+/* Homepage About section: 4 buttons in 2 rows (2 per row), small font, square borders */
+.kr-about-cta-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px;width:100%;margin-top:24px}
+.kr-about-cta-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:36px;padding:8px 12px;border:1.5px solid #A8691F;border-radius:0!important;background:transparent;color:#462D05!important;font-family:"Albert Sans",sans-serif;font-size:10px!important;font-weight:700;line-height:1.25;letter-spacing:.9px;text-transform:uppercase;text-decoration:none!important;transition:background-color .22s ease,color .22s ease,transform .22s ease,box-shadow .22s ease}
 .kr-about-cta-btn:hover,.kr-about-cta-btn:focus-visible{background:#A8691F;color:#FFFFFF!important;transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(70,45,5,.4)}
 @media(max-width:480px){
-  .kr-about-cta-row{grid-template-columns:1fr;gap:10px;margin-top:22px}
+  .kr-about-cta-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;margin-top:20px}
+  .kr-about-cta-btn{font-size:9.5px!important;padding:8px 8px}
+}
+
+/* Hide "The process, step by step" link in How We Work on homepage */
+.elementor-606 .elementor-element.elementor-element-6cce71ce{display:none!important}
+
+/* Square border for all buttons across the entire frontend website */
+a.elementor-button,
+.elementor-button,
+button:not(.kr-thumbs button):not(.kr-x):not(.elementor-menu-toggle),
+input[type="button"],
+input[type="submit"],
+.kr-b,
+.kr-about-cta-btn,
+.opp-cta-btn,
+.svc-btn .elementor-button,
+.hww-pill .elementor-button,
+.pd-actions a,
+.pd-enquiry button,
+.bp-card-content>a{
+  border-radius:0!important;
+}
+
+/* Pointer cursor and hover feedback for points in divisions */
+.elementor-icon-list-item,
+.elementor-element-79b24a76>.e-con,
+.elementor-element-6f0f96df>.e-con,
+.elementor-element-7631534f>.e-con,
+.kr-offer-item,
+.svc-zig-step,
+[data-cms-point],
+.kr-custom-subdivision,
+.theme-custom-section li{
+  cursor:pointer;
+  transition:background-color .2s ease,transform .2s ease,border-color .2s ease;
+}
+.elementor-icon-list-item:hover,
+.elementor-element-79b24a76>.e-con:hover,
+.elementor-element-6f0f96df>.e-con:hover,
+.elementor-element-7631534f>.e-con:hover,
+.kr-offer-item:hover,
+.svc-zig-step:hover,
+[data-cms-point]:hover,
+.kr-custom-subdivision:hover,
+.theme-custom-section li:hover{
+  background-color:rgba(212,168,87,.10);
 }

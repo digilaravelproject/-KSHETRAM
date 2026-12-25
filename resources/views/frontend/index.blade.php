@@ -133,7 +133,7 @@ function kr_render_offer() {
         ['Complete documentation','Galleries, brochures, configurations and approvals, shown up front.','<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>'],
         ['One point of contact','Visits, negotiation and paperwork handled by one team, to possession.','<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>'],
     ]; ?>
-<div class="kr-offer" id="what-we-offer"><div class="kr-offer-in">
+<div class="kr-offer" id="what-we-offer" data-element_type="container" data-theme-label="What We Offer"><div class="kr-offer-in">
   <span class="kr-eb">What We Offer</span>
   <h2>A calmer way to <em>buy well.</em></h2>
   <div class="kr-offer-grid">
@@ -234,7 +234,7 @@ function kr_render_packages(array $C) {
         $msg = 'Package: ' . $c['name'] . ' (' . $c['code'] . ')';
         echo '<div class="kr-pk-acts">'
            . '<a class="kr-b kr-b-fill" href="' . kr_e(url('enrol.php?package=' . $c['code'])) . '">Enrol Me</a>'
-           . '<a class="kr-b kr-b-line" href="#request-a-call" data-rac data-interest="Package" data-msg="' . kr_e($msg) . '">Request a Call</a>'
+           . '<a class="kr-b kr-b-line" href="#request-a-call" data-rac data-interest="Packages" data-msg="' . kr_e($msg) . '">Request a Call</a>'
            . '</div></div>';
     }
     echo '</div>';
@@ -283,7 +283,7 @@ foreach ($P as $pi => $p) {
 }
 
 /* ------------------------------------------------------------------ Request-a-Call handler */
-$kr_errors = []; $kr_old = ['name'=>'','mobile'=>'','email'=>'','interest'=>'Property','time'=>'Morning','message'=>''];
+$kr_errors = []; $kr_old = ['name'=>'','mobile'=>'','email'=>'','interest'=>'Residential Properties','time'=>'Morning','message'=>''];
 $kr_sent = isset($_GET['sent']);
 if (request()->isMethod('post') && request()->has('form_fields')) {
     $f = request()->input('form_fields', []);
@@ -605,10 +605,6 @@ $page = [
 				</div>
 								</div>
 				</div>
-				<div class="elementor-element elementor-element-6cce71ce elementor-widget elementor-widget-heading" data-id="6cce71ce" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<p class="elementor-heading-title elementor-size-default"><a href="#how-we-work" style="color:#462D05">The process, step by step</a></p>				</div>
-				</div>
 				</div>
 				</div>
 				</div>
@@ -891,12 +887,12 @@ $page = [
 			<div class="select-caret-down-wrapper">
 				<svg aria-hidden="true" class="e-font-icon-svg e-eicon-caret-down" viewbox="0 0 571.4 571.4" xmlns="http://www.w3.org/2000/svg"><path d="M571 393Q571 407 561 418L311 668Q300 679 286 679T261 668L11 418Q0 407 0 393T11 368 36 357H536Q550 357 561 368T571 393Z"></path></svg>			</div>
 			<select name="form_fields[interest]" id="form-field-interest" class="elementor-field-textual elementor-size-sm" required="required">
-									<option value="Property">Property</option>
-									<option value="Project">Project</option>
-									<option value="Channel Partnership">Channel Partnership</option>
-									<option value="Services">Services</option>
-									<option value="Package">Package</option>
-									<option value="General">General</option>
+									<option value="Residential Properties">Residential Properties</option>
+									<option value="Commercial Properties">Commercial Properties</option>
+									<option value="Land &amp; Plots">Land &amp; Plots</option>
+									<option value="Projects &amp; New Launches">Projects &amp; New Launches</option>
+									<option value="Investment Opportunities">Investment Opportunities</option>
+									<option value="Packages">Packages</option>
 							</select>
 		</div>
 						</div>
@@ -983,7 +979,7 @@ $page = [
 .kr-offer-in{max-width:1350px;margin:0 auto;padding:0 28px}
 .kr-eb{display:inline-flex;align-items:center;gap:14px;font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--kr-acc,#462D05)}
 .kr-eb::before{content:"";width:44px;height:1px;background:currentColor}
-.kr-offer h2{margin:16px 0 0;font-family:var(--kr-hf,inherit);font-weight:500;font-size:clamp(32px,4vw,52px);line-height:1.1;color:var(--kr-hc,#462D05)}
+.kr-offer h2{margin:16px 0 0;font-family:var(--kr-hf,inherit);font-weight:500;font-size:clamp(32px,4vw,50px);line-height:1.1;color:var(--kr-hc,#462D05)}
 .kr-offer h2 em{font-style:italic}
 .kr-offer-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:1px solid var(--kr-line,rgba(70,45,5,.22));border-bottom:1px solid var(--kr-line,rgba(70,45,5,.22))}
 .kr-offer-item{padding:36px 28px;border-right:1px solid var(--kr-line,rgba(70,45,5,.22))}
@@ -1117,7 +1113,7 @@ body.kr-lock{overflow:hidden}
   <div class="kr-panel" id="kr-panel-<?= kr_e($p['slug']) ?>" data-partner="<?= kr_e($p['slug']) ?>">
     <div class="kr-ph-head">
       <div><span class="kr-loc">Featured projects</span><h3 style="margin-top:8px"><?= kr_e($p['name']) ?></h3><p class="kr-sub"><?= kr_e($p['tagline']) ?></p></div>
-      <a class="kr-plink" href="<?= url('builders/' . $p['slug']) ?>">Partner profile &amp; all projects →</a>
+      <a class="kr-plink" href="<?= url('builders/' . $p['slug']) ?>">View Projects →</a>
     </div>
     <?php if (!$p['projects']): ?><p class="kr-empty">Featured projects will appear here soon.</p><?php else: ?>
     <div class="kr-grid">
@@ -1136,7 +1132,7 @@ body.kr-lock{overflow:hidden}
           <div class="kr-acts">
             <a class="elementor-button elementor-button-link elementor-size-sm" href="#" role="button" data-project="<?= kr_e($pr['slug']) ?>"><span class="elementor-button-content-wrapper"><span class="elementor-button-text">Learn More</span></span></a>
             <a class="elementor-button elementor-button-link elementor-size-sm" href="<?= kr_e($pr['wa']) ?>" target="_blank" rel="noopener"><span class="elementor-button-content-wrapper"><span class="elementor-button-text">Contact Me</span></span></a>
-            <a class="elementor-button elementor-button-link elementor-size-sm" href="#request-a-call" data-rac data-interest="Project" data-msg="Project: <?= kr_e($pr['name']) ?>, <?= kr_e($pr['location']) ?>"><span class="elementor-button-content-wrapper"><span class="elementor-button-text">Request a Call</span></span></a>
+            <a class="elementor-button elementor-button-link elementor-size-sm" href="#request-a-call" data-rac data-interest="Projects &amp; New Launches" data-msg="Project: <?= kr_e($pr['name']) ?>, <?= kr_e($pr['location']) ?>"><span class="elementor-button-content-wrapper"><span class="elementor-button-text">Request a Call</span></span></a>
           </div>
         </div>
       </article>
@@ -1159,7 +1155,7 @@ body.kr-lock{overflow:hidden}
         <h4 style="font-size:22px">Amenities</h4><div class="kr-am" id="kr-m-am"></div>
         <div class="kr-acts">
           <a class="elementor-button elementor-button-link elementor-size-sm" id="kr-m-wa" target="_blank" rel="noopener"><span class="elementor-button-content-wrapper"><span class="elementor-button-text">Contact Me</span></span></a>
-          <a class="elementor-button elementor-button-link elementor-size-sm" id="kr-m-rac" href="#request-a-call" data-rac data-interest="Project"><span class="elementor-button-content-wrapper"><span class="elementor-button-text">Request a Call</span></span></a>
+          <a class="elementor-button elementor-button-link elementor-size-sm" id="kr-m-rac" href="#request-a-call" data-rac data-interest="Projects &amp; New Launches"><span class="elementor-button-content-wrapper"><span class="elementor-button-text">Request a Call</span></span></a>
           <a class="elementor-button elementor-button-link elementor-size-sm" id="kr-m-page"><span class="elementor-button-content-wrapper"><span class="elementor-button-text">Full project page</span></span></a>
         </div>
       </div>

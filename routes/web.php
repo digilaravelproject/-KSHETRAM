@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AccessRightController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\CallRequestController as AdminCallRequestController;
 use App\Http\Controllers\Admin\CatalogController as AdminCatalogController;
@@ -49,33 +50,40 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AuthController::class, 'create'])->name('login');
     Route::post('/', [AuthController::class, 'store'])->middleware('throttle:5,1')->name('login.store');
 
-    Route::middleware('auth:admin')->group(function () {
-        Route::get('dashboard', DashboardController::class)->name('dashboard');
+    Route::middleware(['auth:admin', 'admin.active'])->group(function () {
+        Route::get('dashboard', DashboardController::class)->middleware('admin.permission:dashboard.view')->name('dashboard');
         Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::put('profile', [ProfileController::class, 'update'])->name('profile.update');
-        Route::get('appearance/themes', [AdminPageController::class, 'themes'])->name('themes.index');
-        Route::get('appearance/themes/default/customize/{page}', [AdminPageController::class, 'edit'])->name('themes.customize');
-        Route::get('pages/{page}', [AdminPageController::class, 'show'])->name('pages.show');
-        Route::get('pages/{page}/edit', [AdminPageController::class, 'edit'])->name('pages.edit');
-        Route::get('pages/{page}/document', [AdminPageController::class, 'document'])->name('pages.document');
-        Route::put('pages/{page}', [AdminPageController::class, 'update'])->name('pages.update');
-        Route::post('page-media', [AdminPageController::class, 'upload'])->name('pages.upload');
-        Route::get('catalog', [AdminCatalogController::class, 'index'])->name('catalog.index');
-        Route::get('catalog/partners/create', [AdminCatalogController::class, 'createBuilder'])->name('catalog.builders.create');
-        Route::post('catalog/partners', [AdminCatalogController::class, 'storeBuilder'])->name('catalog.builders.store');
-        Route::get('catalog/builders/{builder}/edit', [AdminCatalogController::class, 'editBuilder'])->name('catalog.builders.edit');
-        Route::put('catalog/builders/{builder}', [AdminCatalogController::class, 'updateBuilder'])->name('catalog.builders.update');
-        Route::patch('catalog/partners/{builder}/status', [AdminCatalogController::class, 'toggleBuilder'])->name('catalog.builders.status');
-        Route::delete('catalog/partners/{builder}', [AdminCatalogController::class, 'destroyBuilder'])->name('catalog.builders.destroy');
-        Route::get('catalog/projects/create', [AdminCatalogController::class, 'createProject'])->name('catalog.projects.create');
-        Route::post('catalog/projects', [AdminCatalogController::class, 'storeProject'])->name('catalog.projects.store');
-        Route::get('catalog/projects/{project}/edit', [AdminCatalogController::class, 'editProject'])->name('catalog.projects.edit');
-        Route::put('catalog/projects/{project}', [AdminCatalogController::class, 'updateProject'])->name('catalog.projects.update');
-        Route::patch('catalog/projects/{project}/status', [AdminCatalogController::class, 'toggleProject'])->name('catalog.projects.status');
-        Route::delete('catalog/projects/{project}', [AdminCatalogController::class, 'destroyProject'])->name('catalog.projects.destroy');
-        Route::get('call-requests', [AdminCallRequestController::class, 'index'])->name('call-requests.index');
-        Route::get('project-enquiries', [AdminProjectEnquiryController::class, 'index'])->name('project-enquiries.index');
-        Route::get('project-enquiries/{projectEnquiry}', [AdminProjectEnquiryController::class, 'show'])->name('project-enquiries.show');
+        Route::get('appearance/themes', [AdminPageController::class, 'themes'])->middleware('admin.permission:website.view')->name('themes.index');
+        Route::get('appearance/themes/default/customize/{page}', [AdminPageController::class, 'edit'])->middleware('admin.permission:website.edit')->name('themes.customize');
+        Route::get('pages/{page}', [AdminPageController::class, 'show'])->middleware('admin.permission:website.view')->name('pages.show');
+        Route::get('pages/{page}/edit', [AdminPageController::class, 'edit'])->middleware('admin.permission:website.edit')->name('pages.edit');
+        Route::get('pages/{page}/document', [AdminPageController::class, 'document'])->middleware('admin.permission:website.view')->name('pages.document');
+        Route::put('pages/{page}', [AdminPageController::class, 'update'])->middleware('admin.permission:website.edit')->name('pages.update');
+        Route::post('page-media', [AdminPageController::class, 'upload'])->middleware('admin.permission:website.edit')->name('pages.upload');
+        Route::get('catalog', [AdminCatalogController::class, 'index'])->middleware('admin.permission:catalog.view')->name('catalog.index');
+        Route::get('catalog/partners/create', [AdminCatalogController::class, 'createBuilder'])->middleware('admin.permission:catalog.create')->name('catalog.builders.create');
+        Route::post('catalog/partners', [AdminCatalogController::class, 'storeBuilder'])->middleware('admin.permission:catalog.create')->name('catalog.builders.store');
+        Route::get('catalog/builders/{builder}/edit', [AdminCatalogController::class, 'editBuilder'])->middleware('admin.permission:catalog.edit')->name('catalog.builders.edit');
+        Route::put('catalog/builders/{builder}', [AdminCatalogController::class, 'updateBuilder'])->middleware('admin.permission:catalog.edit')->name('catalog.builders.update');
+        Route::patch('catalog/partners/{builder}/status', [AdminCatalogController::class, 'toggleBuilder'])->middleware('admin.permission:catalog.edit')->name('catalog.builders.status');
+        Route::delete('catalog/partners/{builder}', [AdminCatalogController::class, 'destroyBuilder'])->middleware('admin.permission:catalog.delete')->name('catalog.builders.destroy');
+        Route::get('catalog/projects/create', [AdminCatalogController::class, 'createProject'])->middleware('admin.permission:catalog.create')->name('catalog.projects.create');
+        Route::post('catalog/projects', [AdminCatalogController::class, 'storeProject'])->middleware('admin.permission:catalog.create')->name('catalog.projects.store');
+        Route::get('catalog/projects/{project}/edit', [AdminCatalogController::class, 'editProject'])->middleware('admin.permission:catalog.edit')->name('catalog.projects.edit');
+        Route::put('catalog/projects/{project}', [AdminCatalogController::class, 'updateProject'])->middleware('admin.permission:catalog.edit')->name('catalog.projects.update');
+        Route::patch('catalog/projects/{project}/status', [AdminCatalogController::class, 'toggleProject'])->middleware('admin.permission:catalog.edit')->name('catalog.projects.status');
+        Route::delete('catalog/projects/{project}', [AdminCatalogController::class, 'destroyProject'])->middleware('admin.permission:catalog.delete')->name('catalog.projects.destroy');
+        Route::get('call-requests', [AdminCallRequestController::class, 'index'])->middleware('admin.permission:call_requests.view')->name('call-requests.index');
+        Route::get('project-enquiries', [AdminProjectEnquiryController::class, 'index'])->middleware('admin.permission:project_enquiries.view')->name('project-enquiries.index');
+        Route::get('project-enquiries/{projectEnquiry}', [AdminProjectEnquiryController::class, 'show'])->middleware('admin.permission:project_enquiries.view')->name('project-enquiries.show');
+        Route::get('access-rights', [AccessRightController::class, 'index'])->middleware('admin.permission:access_rights.view')->name('access-rights.index');
+        Route::post('access-rights', [AccessRightController::class, 'store'])->middleware('admin.permission:access_rights.create')->name('access-rights.store');
+        Route::put('access-rights/{admin}', [AccessRightController::class, 'update'])->middleware('admin.permission:access_rights.edit')->name('access-rights.update');
+        Route::patch('access-rights/{admin}/status', [AccessRightController::class, 'toggle'])->middleware('admin.permission:access_rights.edit')->name('access-rights.status');
+        Route::get('access-rights/{admin}/permissions', [AccessRightController::class, 'permissions'])->middleware('admin.permission:access_rights.permissions')->name('access-rights.permissions');
+        Route::patch('access-rights/{admin}/permissions', [AccessRightController::class, 'updatePermission'])->middleware('admin.permission:access_rights.permissions')->name('access-rights.permissions.update');
+        Route::delete('access-rights/{admin}', [AccessRightController::class, 'destroy'])->middleware('admin.permission:access_rights.delete')->name('access-rights.destroy');
         Route::post('logout', [AuthController::class, 'destroy'])->name('logout');
     });
 });

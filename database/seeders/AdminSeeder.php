@@ -15,6 +15,8 @@ class AdminSeeder extends Seeder
             [
                 'name' => 'Kshetram Administrator',
                 'password' => Hash::make('admin@123'),
+                'active' => true,
+                'is_super_admin' => true,
             ],
         );
     }

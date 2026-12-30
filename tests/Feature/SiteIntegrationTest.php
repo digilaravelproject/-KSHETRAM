@@ -37,8 +37,8 @@ class SiteIntegrationTest extends TestCase
         $this->assertFileExists(public_path('assets/css/site.css'));
         $this->get('/')
             ->assertOk()
-            ->assertSee('assets/css/site.css?v=12', false)
-            ->assertSee('assets/js/site.js?v=2', false)
+            ->assertSee('assets/css/site.css?v=15', false)
+            ->assertSee('assets/js/site.js?v=4', false)
             ->assertSee('/builders/elegant-lotus-court', false)
             ->assertDontSee('partner logo → featured projects', false)
             ->assertSee('Luxury-Waterfront-Tower-at-Sunset-1-1-1-1-1-1.png', false);

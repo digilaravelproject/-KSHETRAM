@@ -18,7 +18,9 @@ class ProjectController extends Controller
         abort_unless($project->active && $project->builder?->active, 404);
         $project->load(['builder', 'page']);
 
-        return view('frontend.projects.show', compact('project'));
+        $html = view('frontend.projects.show', compact('project'))->render();
+
+        return response(app(\App\Support\SiteSections::class)->render($html, false));
     }
 
     public function enquire(Request $request, Project $project): RedirectResponse

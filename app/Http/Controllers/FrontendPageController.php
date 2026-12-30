@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Builder;
 use App\Models\Page;
 use App\Models\Project;
+use App\Support\PackageGrid;
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
@@ -29,11 +30,11 @@ class FrontendPageController extends Controller
                 ->header('Content-Type', 'text/html; charset=UTF-8');
         }
         if ($pageRecord->content_html) {
-            return response($this->refreshAssetVersions($pageRecord->content_html))
+            return response($this->refreshAssetVersions(app(PackageGrid::class)->render($pageRecord, $pageRecord->content_html)))
                 ->header('Content-Type', 'text/html; charset=UTF-8');
         }
 
-        $html = $this->defaultView($pageRecord)->render();
+        $html = app(PackageGrid::class)->render($pageRecord, $this->defaultView($pageRecord)->render());
 
         return response($this->applySharedHeaderFooter($html))
             ->header('Content-Type', 'text/html; charset=UTF-8');
@@ -143,12 +144,12 @@ class FrontendPageController extends Controller
 
         $html = preg_replace(
             '/assets\/css\/site\.css(?:\?v=\d+)?/',
-            'assets/css/site.css?v=12',
+            'assets/css/site.css?v=15',
             $html
         ) ?? $html;
         $html = preg_replace(
             '/assets\/js\/site\.js(?:\?v=\d+)?/',
-            'assets/js/site.js?v=2',
+            'assets/js/site.js?v=4',
             $html
         ) ?? $html;
 
@@ -232,6 +233,9 @@ class FrontendPageController extends Controller
         $html = preg_replace_callback(
             '/(<select\b[^>]*\bid=["\']form-field-interest["\'][^>]*>)(.*?)(<\/select>)/is',
             static function (array $matches) use ($options, $selectedInterest): string {
+                if (str_contains($matches[1], 'data-cms-options')) {
+                    return $matches[0];
+                }
                 $inner = '';
                 foreach ($options as $opt) {
                     $escaped = e($opt);
@@ -287,6 +291,7 @@ class FrontendPageController extends Controller
             ) ?? $html;
         }
 
+        $html = app(\App\Support\SiteSections::class)->render($html, $isEditor);
         $html = $this->normalizeSharedFooter($html);
 
         if ($syncNav) {

@@ -13,6 +13,8 @@ class BuilderController extends Controller
         abort_unless($builder->active, 404);
         $builder->load(['projects' => fn ($query) => $query->where('active', true), 'page']);
 
-        return view('frontend.builders.show', compact('builder'));
+        $html = view('frontend.builders.show', compact('builder'))->render();
+
+        return response(app(\App\Support\SiteSections::class)->render($html, false));
     }
 }

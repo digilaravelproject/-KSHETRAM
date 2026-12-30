@@ -2,6 +2,20 @@
 (function () {
   'use strict';
 
+  // Keep the theme's delegated anchor animation from overriding the sticky-header offset.
+  document.querySelectorAll('.pg-pillars-inner a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      var target = document.getElementById(link.hash.slice(1));
+      if (!target) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({block: 'start', behavior: reducedMotion ? 'instant' : 'smooth'});
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    }, true);
+  });
+
   document.addEventListener('click', function (event) {
     var unavailable = event.target.closest && event.target.closest('a[data-unavailable]');
     if (unavailable) event.preventDefault();

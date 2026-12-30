@@ -14,6 +14,90 @@ class WebsiteUpdatesTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_contact_details_and_icons_publish_from_any_customizer_without_replacing_faqs(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('local');
+        $this->seed(PageSeeder::class);
+        $this->actingAs(Admin::create(['name' => 'Admin', 'email' => 'contact@example.com', 'password' => 'secret123']), 'admin');
+        $contact = '<div id="request-a-call"><div><img src="/icon.png">Updated office</div></div>';
+        $this->putJson(route('admin.pages.update', 'services'), [
+            'content_html' => '<html><body>'.$contact.'</body></html>',
+        ])->assertOk();
+        foreach (['/', '/contact.php', '/about.php', '/channel-partners.php', '/packages.php', '/process-and-guidance.php', '/privacy-policy'] as $uri) {
+            $this->get($uri)->assertOk()->assertSee('Updated office')->assertSee('/icon.png', false)
+                ->assertSee('href="https://wa.me/919933004407"', false);
+        }
+        $this->get(route('admin.pages.document', 'contact'))->assertSee('Updated office')->assertSee('elementor-accordion-title');
+        $this->putJson(route('admin.pages.update', 'contact'), [
+            'content_html' => '<html><body>'.str_replace('Updated office', 'New address', $contact).'FAQ text</body></html>',
+        ])->assertOk();
+        $this->get('/services.php')->assertSee('New address')->assertDontSee('FAQ text');
+        $this->putJson(route('admin.pages.update', 'services'), [
+            'content_html' => '<html><body>'.$contact.'</body></html>', 'contact_changed' => false,
+        ])->assertOk();
+        $this->get('/contact.php')->assertSee('New address')->assertSee('FAQ text');
+    }
+
+    public function test_inactive_packages_are_editable_but_absent_from_both_pages_and_selects(): void
+    {
+        $this->seed(PageSeeder::class);
+        $grid = view('frontend.partials.package-grid')->render();
+        $grid = str_replace('data-id="5f967cb0"', 'data-id="5f967cb0" data-package-active="0"', $grid);
+        Page::where('slug', 'home')->update(['content_html' => '<html><body>'.$grid.'</body></html>']);
+        foreach (['/', '/packages.php'] as $url) {
+            $this->get($url)->assertOk()->assertSee('KRT001')->assertSee('KRT003')->assertDontSee('KRT002');
+        }
+        $this->actingAs(Admin::create(['name' => 'Admin', 'email' => 'status@example.com', 'password' => 'secret123']), 'admin');
+        $this->get(route('admin.pages.document', 'packages'))->assertSee('KRT002')->assertSee('data-package-active="0"', false);
+    }
+
+    public function test_process_tabs_target_each_local_service_and_follow_saved_edits(): void
+    {
+        $this->seed(PageSeeder::class);
+        $page = $this->get('/process-and-guidance.php')->assertOk()
+            ->assertDontSee('how-we-work.php#step-', false)->getContent();
+        $ids = ['agricultural-land', 'na-commercial-land', 'plots-gated-community',
+            'bungalows-farmhouses', 'land-development', 'real-estate-investments'];
+        foreach ($ids as $id) {
+            $this->assertStringContainsString('href="#'.$id.'"', $page);
+            $this->assertSame(1, substr_count($page, 'id="'.$id.'"'));
+        }
+        $this->assertStringContainsString('<b>01</b>AGRICULTURAL LAND', $page);
+
+        Page::where('slug', 'process-and-guidance')->update(['content_html' =>
+            '<html><body><section class="pg-pillars-section">Old tabs</section>'
+            .'<section id="land" class="svc-zig-section"><h2 class="svc-zig-title">01. Plan &amp; inspect</h2></section>'
+            .'<section id="other" class="svc-zig-section" style="display: none !important"><h2 class="svc-zig-title">Hidden</h2></section>'
+            .'<section id="land" class="svc-zig-section"><h2 class="svc-zig-title">New service</h2></section></body></html>']);
+        $this->get('/process-and-guidance.php')->assertOk()->assertDontSee('Old tabs')
+            ->assertSeeInOrder(['href="#land"', '<b>01</b>Plan &amp; inspect', 'href="#land-2"', '<b>02</b>New service', 'id="land-2"'], false)
+            ->assertDontSee('href="#other"', false);
+    }
+
+    public function test_package_edits_flow_between_both_customizers_and_enrolment_forms(): void
+    {
+        $this->seed(PageSeeder::class);
+        $this->actingAs(Admin::create(['name' => 'Admin', 'email' => 'packages@example.com', 'password' => 'secret123']), 'admin');
+        $card = '<div><p>KRT004</p><h3>Diamond &amp; Gold</h3></div>';
+        $grid = '<div class="elementor-element-b1a397a">'.$card.'</div>';
+        $home = '<html><body><div data-id="25bd1f91"><a href="#partners">Explore Partners</a></div>'
+            .'<div data-id="13a5ec55"><a href="#packages">View Packages</a></div>'.$grid.'</body></html>';
+        $this->putJson(route('admin.pages.update', 'home'), ['content_html' => $home])->assertOk();
+        $this->get('/')->assertOk()->assertSee('href="'.url('channel-partners.php').'"', false)
+            ->assertSee('href="'.url('packages.php').'"', false);
+        $this->get(route('admin.pages.document', 'packages'))->assertOk()->assertSee('Diamond & Gold');
+        $page = $this->get('/packages.php')->assertOk()->assertDontSee('KRT001')->getContent();
+        $this->assertSame(2, substr_count($page, 'value="KRT004 – Diamond &amp; Gold"'));
+
+        $packages = '<html><body>Other details'.$grid.'</body></html>';
+        $this->putJson(route('admin.pages.update', 'packages'), ['content_html' => str_replace('Diamond', 'Silver', $packages)])->assertOk();
+        $this->get('/')->assertSee('Silver & Gold');
+        $this->putJson(route('admin.pages.update', 'home'), ['content_html' => $home, 'packages_changed' => false])->assertOk();
+        $this->get(route('admin.pages.document', 'home'))->assertSee('Silver & Gold');
+        $this->putJson(route('admin.pages.update', 'home'), ['content_html' => str_replace($card, '', $home)])->assertOk();
+        $this->get('/packages.php')->assertSee('Other details')->assertDontSee('KRT004');
+    }
+
     public function test_navbar_logo_menu_order_and_removed_request_call_button(): void
     {
         $this->seed(PageSeeder::class);

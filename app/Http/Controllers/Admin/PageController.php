@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\FrontendPageController;
 use App\Models\Page;
+use App\Support\PackageGrid;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
@@ -43,7 +45,7 @@ class PageController extends Controller
             $html = app(FrontendPageController::class)->defaultView($page)->render();
         }
 
-        $html = app(FrontendPageController::class)->refreshAssetVersions($html, true);
+        $html = app(FrontendPageController::class)->refreshAssetVersions(app(PackageGrid::class)->render($page, $html, true), true);
 
         return response($html)->header('Content-Type', 'text/html; charset=UTF-8');
     }
@@ -53,10 +55,17 @@ class PageController extends Controller
         $validated = $request->validate(['content_html' => ['required', 'string']]);
         abort_unless(Str::contains(Str::lower($validated['content_html']), '<html'), 422, 'A complete HTML document is required.');
 
-        $page->update([
-            'content_html' => $validated['content_html'],
-            'updated_by' => Auth::guard('admin')->id(),
-        ]);
+        DB::transaction(function () use ($page, $validated, $request) {
+            $html = app(PackageGrid::class)->publish($page, $validated['content_html'], $request->boolean('packages_changed', true));
+            $page->update([
+                'content_html' => $html,
+                'updated_by' => Auth::guard('admin')->id(),
+            ]);
+        }, 3);
+
+        if ($request->boolean('contact_changed', true)) {
+            app(\App\Support\SiteSections::class)->publish($validated['content_html']);
+        }
 
         $this->syncSharedHeaderFooter($validated['content_html'], $page);
 
